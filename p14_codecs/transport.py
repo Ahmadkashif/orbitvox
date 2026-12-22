@@ -90,7 +90,7 @@ def packet_times_ms(frames: int, setup: Setup) -> np.ndarray:
     return np.arange(-(-frames // setup.frames_per_packet)) * setup.packet_ms
 
 
-def _send_opus(samples: np.ndarray, setup: Setup, link: Link, seed: int, total_ms: float):
+def _send_opus(samples: np.ndarray, setup: Setup, link: Link, seed: int, total_ms: float, _clip_id: str | None):
     packets, lookahead = opus.encode(samples, setup.kbps, fec=setup.fec,
                                      expected_loss_pct=round(link.loss_pct) if setup.fec else 0)
     arrived, arrive_ms = deliver(packet_times_ms(len(packets), setup), link, total_ms, seed)
@@ -99,8 +99,11 @@ def _send_opus(samples: np.ndarray, setup: Setup, link: Link, seed: int, total_m
     return opus.decode(kept, lookahead, len(samples), fec=setup.fec), arrived, arrive_ms
 
 
-def _send_neural(samples: np.ndarray, setup: Setup, link: Link, seed: int, total_ms: float):
-    codes = codecs.encode(setup.codec, samples, setup.codebooks)
+def _send_neural(samples: np.ndarray, setup: Setup, link: Link, seed: int, total_ms: float, clip_id: str | None):
+    if clip_id:
+        codes = codecs.encode_clip(setup.codec, clip_id, samples, setup.codebooks)
+    else:
+        codes = codecs.encode(setup.codec, samples, setup.codebooks)
     if setup.codec == "snac":
         raise SystemExit("snac runs in `bench` only: its three code rates need their own packet format")
     arrived, arrive_ms = deliver(packet_times_ms(len(codes[0]), setup), link, total_ms, seed)
@@ -113,8 +116,9 @@ def _send_neural(samples: np.ndarray, setup: Setup, link: Link, seed: int, total
     return out, arrived, arrive_ms
 
 
-def send(samples: np.ndarray, setup: Setup, link: Link, seed: int) -> Received:
+def send(samples: np.ndarray, setup: Setup, link: Link, seed: int, clip_id: str | None = None) -> Received:
+    """One clip through one codec and one link. Pass `clip_id` to reuse the clip's saved codes."""
     total_ms = len(samples) * 1000 / SPEECH_RATE_HZ
     route = _send_opus if setup.codec == "opus" else _send_neural
-    out, arrived, arrive_ms = route(samples, setup, link, seed, total_ms)
+    out, arrived, arrive_ms = route(samples, setup, link, seed, total_ms, clip_id)
     return Received(out, arrived, arrive_ms, mouth_to_ear_ms(link, setup.packet_ms))

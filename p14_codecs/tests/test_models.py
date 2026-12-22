@@ -45,6 +45,15 @@ def test_mimi_link_delay_alone_changes_nothing(clip):
     assert np.array_equal(clean, send(x, Setup("mimi"), Link(rtt_ms=600), 1).samples)
 
 
+def test_fewer_codebooks_is_a_prefix_of_more(clip):
+    need("mimi")
+    from p14_codecs import codecs
+
+    x = clip.samples()[:32_000]
+    few, many = codecs.encode("mimi", x, 4), codecs.encode("mimi", x, 32)
+    assert np.array_equal(np.stack(few), np.stack(many[:4]))
+
+
 def test_mimi_outage_changes_only_what_follows(clip):
     need("mimi")
     x = clip.samples()[:48_000]
@@ -88,9 +97,9 @@ def test_thread_limit_does_not_change_scores(clip):
     import subprocess
     import sys
 
-    from p14_codecs.metrics import CACHE_DIR
+    from p14_codecs.metrics import MODEL_DIR
 
-    if not (CACHE_DIR / "utmos-cpu.jit").exists():
+    if not (MODEL_DIR / "utmos-cpu.jit").exists():
         pytest.skip("the MOS model has not been used yet")
     code = ("import p14_codecs; p14_codecs.cap_threads(2)\nfrom p14_codecs.evalset import eval_clips\n"
             "from p14_codecs.metrics import predicted_mos\nprint(predicted_mos(eval_clips(1)[0].samples()))")

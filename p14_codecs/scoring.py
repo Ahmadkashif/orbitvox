@@ -65,7 +65,7 @@ def score_clip(job: tuple[Clip, Setup, Link, int]) -> dict:
 
         heard, lost = codecs.decode("snac", codecs.encode("snac", original), len(original)), 0.0
     else:
-        received = send(original, setup, link, clip_seed(clip.clip_id, seed))
+        received = send(original, setup, link, clip_seed(clip.clip_id, seed), clip.clip_id)
         heard, lost = received.samples, float(1 - received.arrived.mean())
     text = metrics.transcribe(heard)
     return {"clip": clip.clip_id, "seconds": clip.seconds, "lost": lost, "text": text,

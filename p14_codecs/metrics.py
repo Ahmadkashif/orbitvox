@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from p14_codecs import CACHE_DIR, DEFAULT_SEED, SPEECH_RATE_HZ, quiet_transformers
+from p14_codecs import CACHE_DIR, DEFAULT_SEED, MODEL_DIR, SPEECH_RATE_HZ, quiet_transformers
 from p14_codecs.fetch import WHISPER_DIR, model_dir, model_path
 
 BOOTSTRAP_ROUNDS = 2000
@@ -97,7 +97,7 @@ def utmos_for_cpu() -> Path:
 
     Only that device name changes. The weights are copied byte for byte.
     """
-    target = CACHE_DIR / "utmos-cpu.jit"
+    target = MODEL_DIR / "utmos-cpu.jit"
     if not target.exists():
         target.parent.mkdir(parents=True, exist_ok=True)
         partial = target.with_suffix(f".{os.getpid()}.partial")

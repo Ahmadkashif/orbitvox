@@ -10,12 +10,13 @@ Tour stops: S1, S4.
 """
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 
 import numpy as np
 import torch
 
-from p14_codecs import CODEC_RATE_HZ, SPEECH_RATE_HZ, quiet_transformers
+from p14_codecs import CACHE_DIR, CODEC_RATE_HZ, SPEECH_RATE_HZ, quiet_transformers
 from p14_codecs.audio import fit_length, resample
 from p14_codecs.bitrate import SPECS
 from p14_codecs.fetch import model_dir
@@ -59,6 +60,22 @@ def encode(name: str, samples: np.ndarray, codebooks: int | None = None) -> list
     else:
         codes = [c[0] for c in model.encode(wave)]
     return [c.numpy().astype(np.int64) for c in codes][:k]
+
+
+def encode_clip(name: str, clip_id: str, samples: np.ndarray, codebooks: int | None = None) -> list[np.ndarray]:
+    """`encode`, remembered on disk. Every link setting starts from the same codes.
+
+    Mimi's codes for k codebooks are the first k of its 32, so one encoding serves them all.
+    """
+    k = codebooks or DEFAULT_CODEBOOKS[name]
+    stored = 32 if name == "mimi" else k
+    path = CACHE_DIR / "codes" / f"{name}-{stored}-{clip_id}.npy"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        partial = path.with_suffix(f".{os.getpid()}.npy")
+        np.save(partial, np.stack(encode(name, samples, stored)))
+        partial.rename(path)
+    return list(np.load(path)[:k])
 
 
 @torch.inference_mode()

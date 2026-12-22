@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-from p14_codecs import CACHE_DIR, OUTPUT_DIR, cap_threads
+from p14_codecs import CACHE_DIR, OUTPUT_DIR, cap_threads, pool_shape
 from p14_codecs.evalset import Clip
 from p14_codecs.link import LINKS, Link
 from p14_codecs.metrics import bootstrap
@@ -81,7 +81,8 @@ def score(clips: list[Clip], jobs: list[tuple[Setup, Link]], seed: int, workers:
     if todo:
         (CACHE_DIR / "scores").mkdir(parents=True, exist_ok=True)
         work = [(clip, *jobs[j], seed) for j, clip in todo]
-        with mp.get_context("spawn").Pool(min(workers, len(work)), cap_threads, (THREADS_PER_WORKER,)) as pool:
+        workers, threads = pool_shape(min(workers, len(work)), THREADS_PER_WORKER)
+        with mp.get_context("spawn").Pool(workers, cap_threads, (threads,)) as pool:
             for (j, clip), row in zip(todo, pool.imap(score_clip, work)):
                 caches[j][clip.clip_id] = row
                 with open(cache_path(*jobs[j], seed), "a") as handle:

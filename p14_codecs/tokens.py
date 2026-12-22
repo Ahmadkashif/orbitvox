@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from p14_codecs import CACHE_DIR, SPEECH_RATE_HZ, cap_threads
+from p14_codecs import CACHE_DIR, SPEECH_RATE_HZ, cap_threads, pool_shape
 from p14_codecs.audio import load
 from p14_codecs.console import kv
 from p14_codecs.fetch import DEV_CLEAN_DIR
@@ -58,7 +58,8 @@ def run_encode_corpus(args) -> None:
     started = time.perf_counter()
     todo = [s for s in speakers() if not (TOKEN_DIR / f"{s}.npz").exists()]
     if todo:
-        with mp.get_context("spawn").Pool(args.workers, cap_threads, (THREADS_PER_WORKER,)) as pool:
+        workers, threads = pool_shape(args.workers, THREADS_PER_WORKER)
+        with mp.get_context("spawn").Pool(workers, cap_threads, (threads,)) as pool:
             for speaker, seconds in pool.imap_unordered(encode_speaker, todo):
                 print(f"speaker {speaker}: {seconds / 60:.1f} min of speech encoded")
                 if time.perf_counter() - started > args.max_seconds:

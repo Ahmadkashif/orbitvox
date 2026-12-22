@@ -38,6 +38,12 @@ def quiet_transformers():
     return transformers
 
 
+def pool_shape(workers: int, threads: int) -> tuple[int, int]:
+    """Processes and threads for a scoring pool. ORBITVOX_POOL=1x1 shrinks it to share the machine."""
+    asked = os.environ.get("ORBITVOX_POOL")
+    return tuple(int(n) for n in asked.split("x")) if asked else (workers, threads)
+
+
 def cap_threads(count: int) -> None:
     """Limit NumPy and PyTorch alike. Worker processes call this first, so the pool never overloads the CPU.
 

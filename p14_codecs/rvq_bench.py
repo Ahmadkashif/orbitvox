@@ -14,7 +14,7 @@ from functools import lru_cache
 import numpy as np
 import torch
 
-from p14_codecs import cap_threads
+from p14_codecs import cap_threads, pool_shape
 from p14_codecs.console import heading, print_table
 from p14_codecs.evalset import Clip, eval_clips
 from p14_codecs.scoring import THREADS_PER_WORKER, interval, load_results, save_result, separated, summarize
@@ -54,7 +54,8 @@ def run_rvq_listen(args) -> None:
 
     clips = eval_clips(args.clips, args.seed)
     mimi, rows = load_results("bench.json"), []
-    with mp.get_context("spawn").Pool(args.workers, cap_threads, (THREADS_PER_WORKER,)) as pool:
+    workers, threads = pool_shape(args.workers, THREADS_PER_WORKER)
+    with mp.get_context("spawn").Pool(workers, cap_threads, (threads,)) as pool:
         for stages in args.stages:
             ours = summarize(pool.map(score_one, [(c, stages) for c in clips], chunksize=2))
             save_result("rvq_listen.json", str(stages), ours)

@@ -29,10 +29,10 @@ def our_quantizer():
 
 @torch.inference_mode()
 def rebuild(samples: np.ndarray, stages: int) -> np.ndarray:
-    from p14_codecs.codecs import _speech, _wave, load_model
+    from p14_codecs.codecs import _speech, _wave, load_model, skip_mimi_quantizer
 
     model, rvq = load_model("mimi"), our_quantizer()
-    latents = model.encoder(_wave(samples)).latents[0].T
+    latents = skip_mimi_quantizer(model.encoder(_wave(samples)).latents[0].T)
     rebuilt = rvq.decode(rvq.encode(latents, stages))
     return _speech(model.decoder(rebuilt.T[None]).audio_values, len(samples))
 

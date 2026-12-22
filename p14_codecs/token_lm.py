@@ -20,7 +20,7 @@ import torch
 from p09_gpt.model import GPT, GPTConfig
 from p09_gpt.sampling import Sampler, SamplingConfig
 from p09_gpt.train import TrainConfig, make_optimizer, train_step
-from p14_codecs import CHECKPOINT_DIR, DEFAULT_SEED, SPEECH_RATE_HZ, codecs
+from p14_codecs import cap_threads, CHECKPOINT_DIR, DEFAULT_SEED, SPEECH_RATE_HZ, codecs
 from p14_codecs.audio import write_wav
 from p14_codecs.console import heading, kv, print_table
 from p14_codecs.patterns import CODEBOOK_SIZE, FRAME_RATE_HZ, flatten, unflatten
@@ -74,6 +74,7 @@ def unigram_loss(train: np.ndarray, held: np.ndarray, books: int) -> np.ndarray:
 
 def run_train_lm(args) -> None:
     books = args.codebooks or 4
+    cap_threads(args.threads)
     torch.manual_seed(args.seed)
     train_ids, held = token_row("train", books), token_row("val", books)
     cfg = GPTConfig(vocab_size=vocabulary(books), context=args.context, layers=args.layers, heads=args.heads,

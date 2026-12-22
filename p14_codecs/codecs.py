@@ -79,6 +79,21 @@ def encode_clip(name: str, clip_id: str, samples: np.ndarray, codebooks: int | N
 
 
 @torch.inference_mode()
+def skip_mimi_quantizer(latents: torch.Tensor) -> torch.Tensor:
+    """[S11] (N, 512) encoder latents to what Mimi's decoder would get if nothing were rounded.
+
+    Mimi's quantizer projects latents on the way in and again on the way out, once for the
+    semantic codebook and once for the acoustic ones, and adds the two. So the decoder reads a
+    different space from the one the encoder writes, about 30 times larger. A replacement
+    quantizer must work in the decoder's space, or its output decodes to noise.
+    """
+    quantizer = load_model("mimi").quantizer
+    halves = quantizer.semantic_residual_vector_quantizer, quantizer.acoustic_residual_vector_quantizer
+    z = latents.T[None]
+    return sum(half.output_proj(half.input_proj(z)) for half in halves)[0].T
+
+
+@torch.inference_mode()
 def decode(name: str, codes: list[np.ndarray], length: int) -> np.ndarray:
     model = load_model(name)
     if name == "snac":

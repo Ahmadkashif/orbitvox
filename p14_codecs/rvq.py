@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import torch
 
-from p14_codecs import CHECKPOINT_DIR, DEFAULT_SEED
+from p14_codecs import cap_threads, CHECKPOINT_DIR, DEFAULT_SEED
 from p14_codecs.console import heading, kv, print_table
 
 CHUNK = 16_384                # rows per distance table, to bound memory
@@ -148,6 +148,7 @@ def load_rvq(cfg: RVQConfig = RVQConfig()) -> RVQ:
 
 @torch.inference_mode()
 def mimi_rebuild(x: torch.Tensor, stages: int) -> torch.Tensor:
+    """Encoder latents in, the decoder's input out."""
     from p14_codecs.codecs import load_model
 
     quantizer = load_model("mimi").quantizer
@@ -155,12 +156,15 @@ def mimi_rebuild(x: torch.Tensor, stages: int) -> torch.Tensor:
 
 
 def run_rvq(args) -> None:
+    from p14_codecs.codecs import skip_mimi_quantizer
     from p14_codecs.scoring import save_result
     from p14_codecs.tokens import load_latents
 
     cfg = RVQConfig(args.stages, args.codebook_size, args.iters, init=args.init,
                     dead_code_reset=not args.no_dead_code_reset, seed=args.seed)
-    train, held = (torch.from_numpy(load_latents(split)) for split in ("train", "val"))
+    cap_threads(args.threads)
+    encoded = [torch.from_numpy(load_latents(split)).float() for split in ("train", "val")]
+    train, held = (skip_mimi_quantizer(z) for z in encoded)
     kv("training latents", f"{len(train):,} of {train.shape[1]} numbers each")
     kv("held-out latents", f"{len(held):,} from speakers never trained on")
     used = []
@@ -170,7 +174,7 @@ def run_rvq(args) -> None:
     codes, rows = model.encode(held), []
     for k in range(1, cfg.stages + 1):
         ours = relative_error(held, model.decode(codes[:k]))
-        theirs = relative_error(held, mimi_rebuild(held, k))
+        theirs = relative_error(held, mimi_rebuild(encoded[1], k))
         rows.append((k, k * 12.5 * np.log2(cfg.codebook_size) / 1000, ours, theirs, used[k - 1]))
     heading("Error left on held-out latents (1.00 = nothing explained)")
     print_table(["stages", "kbps", "ours", "Mimi's quantizer", "our codes in use"], rows)

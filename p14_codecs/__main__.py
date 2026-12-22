@@ -20,6 +20,7 @@ from p14_codecs.scoring import WORKERS
 
 NEURAL = ("mimi", "encodec", "dac", "snac")
 # subcommand -> (module, function). Modules load on use, so `bitrate` does not wait for PyTorch models.
+TRAIN_THREADS = 4          # cores 0-7 share physical cores with other work, so 8 threads wait on each other
 HANDLERS = {
     "fetch": ("fetch", "run_fetch"), "bitrate": ("bitrate", "run_bitrate"), "bench": ("codec_bench", "run_bench"),
     "semantic": ("codec_bench", "run_semantic"), "speaker-scale": ("codec_bench", "run_speaker_scale"),
@@ -105,21 +106,23 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_argument("--iters", type=int, default=60)
     sub.add_argument("--init", choices=("kmeans", "random"), default="kmeans")
     sub.add_argument("--no-dead-code-reset", action="store_true")
+    sub.add_argument("--threads", type=int, default=TRAIN_THREADS)
     sub = command("rvq-listen", "score speech rebuilt through our quantizer and Mimi's")
     sub.add_argument("--stages", type=int, nargs="*", default=[1, 2, 4, 8])
     add_scoring(sub)
     command("delay-pattern", "show the delay pattern and its cost").add_argument("--codebooks", type=int, default=4)
     sub = command("train-lm", "train the P9 GPT on speech tokens")
     sub.add_argument("--codebooks", type=int, default=4, help="1, 4 or 8 codebooks, flattened")
-    sub.add_argument("--steps", type=int, default=2000)
+    sub.add_argument("--steps", type=int, default=1050)
     sub.add_argument("--max-minutes", type=float, default=18)
     sub.add_argument("--eval-every", type=int, default=100)
     sub.add_argument("--context", type=int, default=400)
     sub.add_argument("--layers", type=int, default=4)
     sub.add_argument("--heads", type=int, default=4)
     sub.add_argument("--d-model", type=int, default=256)
-    sub.add_argument("--batch", type=int, default=16)
+    sub.add_argument("--batch", type=int, default=8)
     sub.add_argument("--lr", type=float, default=1e-3)
+    sub.add_argument("--threads", type=int, default=TRAIN_THREADS, help="4 ran 2.5 times faster than 8 here")
     sub = command("sample-lm", "continue a held-out voice")
     sub.add_argument("--codebooks", type=int, default=4)
     sub.add_argument("--prompt-seconds", type=float, default=3)

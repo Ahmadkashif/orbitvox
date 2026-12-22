@@ -30,6 +30,12 @@ def test_each_rvq_stage_lowers_held_out_error():
     assert all(later < earlier for earlier, later in zip(errors, errors[1:]))
 
 
+def test_mimi_column_is_in_the_same_space():
+    """Caught late once: comparing in the encoder's space gave Mimi an error of 766 that grew per stage."""
+    errors = saved("rvq.json")["kmeans 2048"]["mimi"]
+    assert errors[0] < 1 and all(later < earlier for earlier, later in zip(errors, errors[1:]))
+
+
 def test_own_rvq_is_close_to_mimi_by_ear():
     ours, theirs = saved("rvq_listen.json")["8"]["mos"], saved("bench.json")["mimi x8"]["mos"]
     assert theirs[MEAN] - ours[MEAN] <= MODEST_MOS_GAP

@@ -54,6 +54,18 @@ def test_fewer_codebooks_is_a_prefix_of_more(clip):
     assert np.array_equal(np.stack(few), np.stack(many[:4]))
 
 
+def test_skipping_the_quantizer_lands_in_the_decoder_space(clip):
+    need("mimi")
+    import torch
+    from p14_codecs.codecs import _wave, load_model, skip_mimi_quantizer
+    from p14_codecs.rvq import mimi_rebuild, relative_error
+
+    with torch.inference_mode():
+        z = load_model("mimi").encoder(_wave(clip.samples()[:48_000])).latents[0].T
+    errors = [relative_error(skip_mimi_quantizer(z), mimi_rebuild(z, k)) for k in (1, 8, 32)]
+    assert 1.2 > errors[0] > errors[1] > errors[2] and errors[2] < 0.5
+
+
 def test_mimi_outage_changes_only_what_follows(clip):
     need("mimi")
     x = clip.samples()[:48_000]

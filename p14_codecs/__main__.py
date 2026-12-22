@@ -8,10 +8,11 @@ from __future__ import annotations
 import argparse
 import contextlib
 import importlib
+import os
 import shlex
 import sys
 
-from p14_codecs import DEFAULT_SEED, OUTPUT_DIR
+from p14_codecs import DEFAULT_SEED, OUTPUT_DIR, cap_threads
 from p14_codecs.bitrate import IP_UDP_RTP_HEADER_BYTES
 from p14_codecs.evalset import EVAL_CLIPS, SWEEP_CLIPS
 from p14_codecs.faults import FAULTS
@@ -224,6 +225,8 @@ def run_all(only: list[str] | None) -> None:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    if "OMP_THREAD_LIMIT" in os.environ:
+        cap_threads(int(os.environ["OMP_THREAD_LIMIT"]))      # see cap_threads: a mismatch corrupts results
     if args.command == "all":
         run_all(args.only)
         return 0

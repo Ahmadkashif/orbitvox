@@ -2,13 +2,10 @@
 import numpy as np
 import pytest
 
-from p14_codecs import cap_threads
 from p14_codecs.bitrate import SPECS
 from p14_codecs.fetch import TEST_CLEAN_DIR
 from p14_codecs.link import LINKS, Link
 from p14_codecs.transport import Setup, send
-
-cap_threads(2)
 
 
 def need(name: str) -> None:
@@ -85,11 +82,30 @@ def test_mos_falls_as_noise_rises(clip):
     assert 1 <= predicted_mos(clip.samples() + noise) < clean - 0.5 <= 5
 
 
+def test_thread_limit_does_not_change_scores(clip):
+    """PyTorch with more threads than OMP_THREAD_LIMIT returns wrong numbers. Our cap must prevent that."""
+    import os
+    import subprocess
+    import sys
+
+    from p14_codecs.metrics import CACHE_DIR
+
+    if not (CACHE_DIR / "utmos-cpu.jit").exists():
+        pytest.skip("the MOS model has not been used yet")
+    code = ("import p14_codecs; p14_codecs.cap_threads(2)\nfrom p14_codecs.evalset import eval_clips\n"
+            "from p14_codecs.metrics import predicted_mos\nprint(predicted_mos(eval_clips(1)[0].samples()))")
+    env = {k: v for k, v in os.environ.items() if k != "OMP_THREAD_LIMIT"}
+    free, limited = (float(subprocess.run([sys.executable, "-W", "ignore", "-c", code], env=e, check=True,
+                                          capture_output=True, text=True).stdout.split()[-1])
+                     for e in (env, env | {"OMP_THREAD_LIMIT": "1"}))
+    assert free == pytest.approx(limited, abs=0.01)
+
+
 def test_word_errors_on_known_text():
     from p14_codecs.metrics import word_errors
 
     assert word_errors("the cat sat down", "The cat sat.") == {"errors": 1, "insertions": 0, "words": 4}
-    assert word_errors("one two", "")["errors"] == 2
+    assert word_errors("hello there", "")["errors"] == 2
 
 
 def test_eval_set_is_fixed_and_one_per_speaker(clip):

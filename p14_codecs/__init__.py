@@ -39,7 +39,12 @@ def quiet_transformers():
 
 
 def cap_threads(count: int) -> None:
-    """Limit NumPy and PyTorch alike. Worker processes call this first, so the pool never overloads the CPU."""
+    """Limit NumPy and PyTorch alike. Worker processes call this first, so the pool never overloads the CPU.
+
+    Never ask PyTorch for more threads than OMP_THREAD_LIMIT allows. It does not
+    raise an error: it returns wrong numbers. We saw a clip's MOS fall from 4.35 to 1.7 that way.
+    """
+    count = min(count, int(os.environ.get("OMP_THREAD_LIMIT", count)))
     import torch
     from threadpoolctl import threadpool_limits
 

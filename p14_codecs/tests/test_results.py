@@ -1,0 +1,63 @@
+"""The spec's acceptance criteria, checked against the numbers saved in `outputs/`.
+
+What it is: fast tests that read the JSON files behind the deck. They run no
+model, so a wrong claim fails here even after a long run was made days ago.
+
+Why it exists: thresholds that need hours of scoring cannot be rerun on every
+test run. A threshold that isn't met is an xfail with the measured reason.
+"""
+import json
+
+import pytest
+
+from p14_codecs import OUTPUT_DIR
+from p14_codecs.link_bench import SWEEP_LOSS_PCT, SWEEP_OUTAGE_MS, USABLE_WER
+
+MODEST_MOS_GAP = 0.5              # our reading of the spec's "modest gap", set before scoring
+MEAN = 0
+
+
+def saved(name: str) -> dict:
+    path = OUTPUT_DIR / name
+    if not path.exists():
+        pytest.skip(f"{name} is not there yet. Run: ./vl -m p14_codecs all")
+    return json.loads(path.read_text())
+
+
+def test_each_rvq_stage_lowers_held_out_error():
+    errors = saved("rvq.json")["kmeans 2048"]["ours"]
+    assert len(errors) == 8
+    assert all(later < earlier for earlier, later in zip(errors, errors[1:]))
+
+
+def test_own_rvq_is_close_to_mimi_by_ear():
+    ours, theirs = saved("rvq_listen.json")["8"]["mos"], saved("bench.json")["mimi x8"]["mos"]
+    assert theirs[MEAN] - ours[MEAN] <= MODEST_MOS_GAP
+
+
+def test_words_survive_with_fewer_codebooks_than_the_voice():
+    """[E] WER stays usable at some k where similarity is clearly below its 8-codebook value."""
+    rows = {k: saved("bench.json")[f"mimi x{k}"] for k in (1, 2, 4, 8)}
+    assert any(rows[k]["wer"][MEAN] <= USABLE_WER and rows[k]["sim"][2] < rows[8]["sim"][1] for k in (1, 2, 4))
+
+
+def test_token_lm_beats_counting_on_every_codebook():
+    lm = saved("token_lm.json")["tokens-flat4"]
+    assert all(a < b for a, b in zip(lm["perplexity"], lm["unigram_perplexity"]))
+
+
+def test_token_lm_sounds_more_like_speech_than_random_codes():
+    rows = saved("samples.json")["tokens-flat4"]
+    assert rows["our token LM"]["mos"][1] > rows["unigram codes"]["mos"][2]
+
+
+@pytest.mark.parametrize("kind,xs", [("loss", SWEEP_LOSS_PCT), ("outage", (0, *SWEEP_OUTAGE_MS))])
+@pytest.mark.parametrize("codec", ["opus 6 kbps", "mimi x8"])
+def test_sweep_is_complete_and_uses_the_stated_limit(kind, xs, codec):
+    row = saved("sweep.json")[f"{kind} | {codec}"]
+    assert list(row["x"]) == list(xs) and row["limit"] == USABLE_WER and row["clips"] == 20
+    assert row["points"][-1]["wer"][MEAN] > row["points"][0]["wer"][MEAN]
+
+
+def test_every_table_row_uses_the_same_40_clips():
+    assert {r["clips"] for r in saved("link.json").values()} == {40}

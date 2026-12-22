@@ -1,0 +1,81 @@
+"""One interface over four pretrained neural codecs: encode to codes, decode to speech.
+
+What it is: Mimi, EnCodec, DAC and SNAC behind the same two calls, so the
+bench can swap them with a flag. All run at 24 kHz; callers pass 16 kHz speech.
+
+Why it exists in a voice agent: these are the tokenizers inside speech
+models. A token LM can never sound better than its codec's own round trip.
+
+Tour stops: S1, S4.
+"""
+from __future__ import annotations
+
+from functools import lru_cache
+
+import numpy as np
+import torch
+
+from p14_codecs import CODEC_RATE_HZ, SPEECH_RATE_HZ, quiet_transformers
+from p14_codecs.audio import fit_length, resample
+from p14_codecs.bitrate import SPECS
+from p14_codecs.fetch import model_dir
+
+DEFAULT_CODEBOOKS = {"mimi": 8, "encodec": 8, "dac": 32, "snac": 3}
+ENCODEC_KBPS_PER_CODEBOOK = 0.75
+
+
+def _wave(samples: np.ndarray) -> torch.Tensor:
+    return torch.from_numpy(resample(samples, SPEECH_RATE_HZ, CODEC_RATE_HZ))[None, None]
+
+
+def _speech(wave: torch.Tensor, length: int) -> np.ndarray:
+    return fit_length(resample(wave.squeeze().numpy(), CODEC_RATE_HZ, SPEECH_RATE_HZ), length)
+
+
+@lru_cache(maxsize=2)
+def load_model(name: str) -> torch.nn.Module:
+    folder = model_dir(name)
+    if name == "snac":
+        from snac import SNAC
+
+        return SNAC.from_pretrained(folder).eval()
+    classes = {"mimi": "MimiModel", "encodec": "EncodecModel", "dac": "DacModel"}
+    return getattr(quiet_transformers(), classes[name]).from_pretrained(folder).eval()
+
+
+@torch.inference_mode()
+def encode(name: str, samples: np.ndarray, codebooks: int | None = None) -> list[np.ndarray]:
+    """[S4] One array of codes per codebook. SNAC's arrays have different lengths; the others match."""
+    model, wave = load_model(name), _wave(samples)
+    k = codebooks or DEFAULT_CODEBOOKS[name]
+    if name == "mimi":
+        codes = model.encode(wave, num_quantizers=k).audio_codes[0]
+    elif name == "encodec":
+        codes = model.encode(wave, bandwidth=k * ENCODEC_KBPS_PER_CODEBOOK).audio_codes[0, 0]
+    elif name == "dac":
+        hop = model.config.hop_length
+        wave = torch.nn.functional.pad(wave, (0, -wave.shape[-1] % hop))
+        codes = model.encode(wave, n_quantizers=k).audio_codes[0]
+    else:
+        codes = [c[0] for c in model.encode(wave)]
+    return [c.numpy().astype(np.int64) for c in codes][:k]
+
+
+@torch.inference_mode()
+def decode(name: str, codes: list[np.ndarray], length: int) -> np.ndarray:
+    model = load_model(name)
+    if name == "snac":
+        # SNAC adds random noise inside its decoder, so fix the seed for repeatable audio.
+        torch.manual_seed(0)
+        return _speech(model.decode([torch.from_numpy(c)[None] for c in codes]), length)
+    stacked = torch.from_numpy(np.stack(codes))[None]
+    if name == "encodec":
+        return _speech(model.decode(stacked[None], [None]).audio_values, length)
+    if name == "dac":
+        return _speech(model.decode(audio_codes=stacked).audio_values, length)
+    return _speech(model.decode(stacked).audio_values, length)
+
+
+def measured_bps(name: str, codes: list[np.ndarray], seconds: float) -> float:
+    """Bits really produced, counted from the codes, not from the model card."""
+    return sum(len(c) for c in codes) * SPECS[name].bits_per_code / seconds

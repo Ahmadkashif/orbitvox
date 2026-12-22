@@ -1,0 +1,101 @@
+"""Checks on the real models. Each one skips with the reason when its download is missing."""
+import numpy as np
+import pytest
+
+from p14_codecs import cap_threads
+from p14_codecs.bitrate import SPECS
+from p14_codecs.fetch import TEST_CLEAN_DIR
+from p14_codecs.link import LINKS, Link
+from p14_codecs.transport import Setup, send
+
+cap_threads(2)
+
+
+def need(name: str) -> None:
+    from p14_codecs.fetch import model_path
+
+    try:
+        model_path(name)
+    except SystemExit as missing:
+        pytest.skip(str(missing))
+
+
+@pytest.fixture(scope="module")
+def clip():
+    if not TEST_CLEAN_DIR.exists():
+        pytest.skip("LibriSpeech test-clean is not downloaded")
+    from p14_codecs.evalset import eval_clips
+
+    return eval_clips(1)[0]
+
+
+@pytest.mark.parametrize("name", ["mimi", "encodec", "snac"])
+def test_real_codes_match_the_arithmetic(name, clip):
+    need(name)
+    from p14_codecs import codecs
+
+    codes = codecs.encode(name, clip.samples())
+    # SNAC pads to a multiple of its attention window, so a short clip carries some extra codes.
+    tolerance = 0.12 if name == "snac" else 0.05
+    assert codecs.measured_bps(name, codes, clip.seconds) == pytest.approx(SPECS[name].bps(), rel=tolerance)
+    assert max(c.max() for c in codes) < SPECS[name].codebook_size
+
+
+def test_mimi_link_delay_alone_changes_nothing(clip):
+    need("mimi")
+    x = clip.samples()[:32_000]
+    clean = send(x, Setup("mimi"), LINKS["clean"], 1).samples
+    assert np.array_equal(clean, send(x, Setup("mimi"), Link(rtt_ms=600), 1).samples)
+
+
+def test_mimi_outage_changes_only_what_follows(clip):
+    need("mimi")
+    x = clip.samples()[:48_000]
+    clean, hit = (send(x, Setup("mimi"), link, 1) for link in (LINKS["clean"], Link(outage_ms=300)))
+    first = int(np.argmin(hit.arrived)) * 1280           # 80 ms at 16 kHz
+    assert np.allclose(clean.samples[:first - 400], hit.samples[:first - 400], atol=1e-3)
+    assert np.abs(clean.samples[first:] - hit.samples[first:]).max() > 0.01
+
+
+def test_our_rebuild_path_equals_mimis_own_decode(clip):
+    """The latents-in, speech-out path must match Mimi's normal decode when fed Mimi's own codes."""
+    need("mimi")
+    import torch
+
+    from p14_codecs.codecs import _wave, load_model
+
+    model = load_model("mimi")
+    with torch.inference_mode():
+        wave = _wave(clip.samples()[:32_000])
+        codes = model.encode(wave, num_quantizers=8).audio_codes
+        z = model.encoder(wave).latents
+        ours = model.decoder(model.quantizer.decode(model.quantizer.encode(z, 8).transpose(0, 1))).audio_values
+        assert torch.allclose(ours, model.decode(codes).audio_values, atol=1e-5)
+
+
+def test_mos_falls_as_noise_rises(clip):
+    need("mimi")
+    from p14_codecs.metrics import predicted_mos
+
+    try:
+        clean = predicted_mos(clip.samples())
+    except SystemExit as missing:
+        pytest.skip(str(missing))
+    noise = np.random.default_rng(0).normal(0, 0.05, len(clip.samples())).astype(np.float32)
+    assert 1 <= predicted_mos(clip.samples() + noise) < clean - 0.5 <= 5
+
+
+def test_word_errors_on_known_text():
+    from p14_codecs.metrics import word_errors
+
+    assert word_errors("the cat sat down", "The cat sat.") == {"errors": 1, "insertions": 0, "words": 4}
+    assert word_errors("one two", "")["errors"] == 2
+
+
+def test_eval_set_is_fixed_and_one_per_speaker(clip):
+    from p14_codecs.evalset import eval_clips
+
+    clips = eval_clips()
+    assert len(clips) == 40 == len({c.speaker for c in clips})
+    assert eval_clips(20) == clips[:20]
+    assert all(4 <= c.seconds <= 10 for c in clips)

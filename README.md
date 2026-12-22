@@ -49,6 +49,7 @@ Don't set `OMP_THREAD_LIMIT` below PyTorch's thread count. The scorers then retu
 
 - No satellite link and no operator network was tested. The link is a simulator.
 - SNAC runs on the clean link only.
+- It does not time the codecs. The one timing it prints is training time, measured on 8 logical CPUs that share physical cores with other work.
 - The token language model trained on a CPU with a few hours of speech. It shows the mechanism, not what the method can reach.
 - One edited download: the device string in the UTMOS TorchScript file was changed from cuda to cpu; the weights are unchanged.
 

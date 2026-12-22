@@ -93,7 +93,7 @@ def run_train_lm(args) -> None:
     heading("Perplexity on held-out speakers (2048 = pure guessing, lower is better)")
     print_table(["codebook", "our GPT", "unigram baseline"],
                 [(k, float(np.exp(a)), float(np.exp(b))) for k, (a, b) in enumerate(zip(ours, baseline))])
-    kv("training time", minutes, "min")
+    kv("training time", minutes, "min on 8 logical CPUs that share physical cores with other work")
 
 
 def fit(model: GPT, ids: torch.Tensor, held: np.ndarray, books: int, plan: TrainConfig, eval_every: int):

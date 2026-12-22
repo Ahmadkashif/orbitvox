@@ -1,14 +1,14 @@
 # Customer brief: P14 Codec and Token Lab (Orbitvox)
 
-From `learning/research_notes/project-customer-briefs.md`, written 22 Dec 2026 around the user's pick. Page: https://claude.ai/artifact/QxpTtjo35z6ZncwyL9KsLu
+Written 22 Dec 2026. The customer problem was picked from a research vault of real-world problems; this brief aims the build at it.
 
 **Scope:** Small add-on
 
 **Customer:** Managed-services product managers at multi-orbit satellite operators
 
-**Their pain:** "Voice should ride the low-latency orbit, but SD-WAN reads a handover as a link failure."
+**The problem, as the customer would put it** (a paraphrase from research notes, not a quote from a real person): "Voice should ride the low-latency orbit, but SD-WAN reads a handover as a link failure."
 
-**Evidence:** Line backed by a URL · fit inferred. Vault entry `niches/satellite-operators/enterprise-backhaul-capacity/buy.md` in `~/Desktop/code/problem-discovery-index/problem-index/`.
+**Evidence:** Line backed by a URL · fit inferred. Research vault entry `niches/satellite-operators/enterprise-backhaul-capacity/buy.md`.
 
 ## What changes in the build
 
@@ -28,7 +28,7 @@ WER and speaker similarity against bitrate under each impairment.
 
 > On a thin or flaky link, a 1.1 kbps neural codec and a 6 kbps Opus stream fail in different ways, and I measured where each one breaks.
 
-## Before saying it in public
+## Limits and guardrails
 
 - The vault's problem is traffic steering on SD-WAN, not codecs, so this build proves only the codec half.
 - Treat this as a weak pick. P17's network chaos tests would be a better home for it.

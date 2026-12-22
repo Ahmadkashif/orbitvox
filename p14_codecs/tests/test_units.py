@@ -201,6 +201,15 @@ def test_summary_pools_words_and_intervals_hold_the_mean():
     assert separated((1, 0.9, 1.1), (2, 1.9, 2.1)) and not separated((1, 0, 2), (2, 1, 3))
 
 
+def test_looping_clip_is_capped_and_reported():
+    rows = [{"errors": 184, "insertions": 180, "words": 20, "sim": 1.0, "mos": 4.0, "lost": 0.0},
+            {"errors": 2, "insertions": 0, "words": 20, "sim": 1.0, "mos": 4.0, "lost": 0.0}]
+    result = summarize(rows)
+    assert result["wer"][0] == pytest.approx(22 / 40)
+    assert result["wer_uncapped"][0] == pytest.approx(186 / 40)
+    assert result["capped_clips"] == 1
+
+
 def test_score_cache_key_tracks_what_changes_the_audio():
     base, geo = Setup("mimi"), LINKS["geo"]
     assert job_key(base, geo, 0) == job_key(base, geo.with_changes(rtt_ms=50), 0)

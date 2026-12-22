@@ -17,7 +17,7 @@ import numpy as np
 from p14_codecs.console import heading, kv, print_table
 from p14_codecs.evalset import eval_clips
 from p14_codecs.link import LINKS, Link
-from p14_codecs.scoring import interval, load_results, save_result, score, summarize
+from p14_codecs.scoring import cap_note, interval, load_results, save_result, score, summarize
 from p14_codecs.transport import Setup
 
 RESULTS, SWEEP_RESULTS = "link.json", "sweep.json"
@@ -70,7 +70,7 @@ def run_link(args) -> None:
                                     "mouth_to_ear_ms": setup.packet_ms + link.rtt_ms / 2 + link.playout_ms}
         save_result(RESULTS, f"{describe(link)} | {variant(setup)}", result)
         kv(variant(setup), f"lost {100 * result['lost']:.1f}%  WER {interval(result['wer'], 1, 100)} %  "
-                           f"similarity {interval(result['sim'])}  MOS {interval(result['mos'])}")
+                           f"similarity {interval(result['sim'])}  MOS {interval(result['mos'])}{cap_note(result)}")
 
 
 def link_name(link: dict) -> str:
@@ -84,10 +84,10 @@ def report() -> None:
     results.sort(key=lambda r: (r["link"]["name"], r["link"]["loss_pct"], r["link"]["loss_model"],
                                 r["setup"]["codec"], r["variant"]))
     heading("The customer table, mean [95% interval]")
-    print_table(["link", "codec", "codec kbps", "wire kbps", "lost %", "WER %", "speaker similarity",
+    print_table(["link", "codec", "codec kbps", "wire kbps", "lost %", "WER %", "uncapped", "speaker similarity",
                  "MOS", "one-way delay ms"],
                 [(link_name(r["link"]), r["variant"], r["codec_kbps"], r["wire_kbps"], 100 * r["lost"],
-                  interval(r["wer"], 1, 100), interval(r["sim"]), interval(r["mos"]), round(r["mouth_to_ear_ms"]))
+                  interval(r["wer"], 1, 100), 100 * r["wer_uncapped"][0], interval(r["sim"]), interval(r["mos"]), round(r["mouth_to_ear_ms"]))
                  for r in results])
     print("Loss, jitter, outage and playout values are estimates, not measurements of any operator's network.")
     print("Wire kbps adds 40 bytes of IPv4, UDP and RTP headers to every packet.")
@@ -120,8 +120,8 @@ def run_sweep(args) -> None:
     kv("usable means WER at or below", 100 * USABLE_WER, "% (our choice, set before scoring)")
     for i, setup in enumerate(setups):
         results = [summarize(rows) for rows in scored[i * len(points):(i + 1) * len(points)]]
-        print_table([unit, "lost %", f"{setup.label} WER %", "speaker similarity", "MOS"],
-                    [(x, 100 * r["lost"], interval(r["wer"], 1, 100), interval(r["sim"]), interval(r["mos"]))
+        print_table([unit, "lost %", f"{setup.label} WER %", "uncapped", "speaker similarity", "MOS"],
+                    [(x, 100 * r["lost"], interval(r["wer"], 1, 100), 100 * r["wer_uncapped"][0], interval(r["sim"]), interval(r["mos"]))
                      for (x, _), r in zip(points, results)])
         cross = crossing([x for x, _ in points], [r["wer"][0] for r in results], USABLE_WER)
         # The interval's upper edge crosses first: past that point we can no longer promise "usable".

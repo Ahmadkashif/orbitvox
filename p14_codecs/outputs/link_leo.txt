@@ -1,0 +1,5 @@
+$ ./vl -m p14_codecs link --orbit leo
+
+== leo: 50 ms round trip, 0% random loss, 10 ms jitter, 300 ms outage once per clip (estimates) ==
+opus 6 kbps                                    lost 4.7%  WER 15.7 [12.7, 18.7] %  similarity 0.95 [0.95, 0.96]  MOS 1.84 [1.70, 1.98]
+mimi x8                                        lost 4.7%  WER 25.4 [19.0, 33.2] %  similarity 0.97 [0.97, 0.98]  MOS 3.35 [3.26, 3.44]  (3 looping clips capped, uncapped WER 59.1 [20.1, 114.5] %)

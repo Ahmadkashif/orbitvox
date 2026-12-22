@@ -90,10 +90,19 @@ def score(clips: list[Clip], jobs: list[tuple[Setup, Link]], seed: int, workers:
 
 
 def summarize(rows: list[dict]) -> dict:
-    """Averages with 95% intervals. WER pools errors over words, so long clips count more."""
+    """Averages with 95% intervals. WER pools errors over words, so long clips count more.
+
+    [S4] A clip's errors are capped at its word count: no clip is worse than "every word wrong".
+    Whisper sometimes loops after a gap ("Okay. Okay. Okay."), and one looping clip can add
+    184 errors to a 23-word sentence. The rule was added after the first LEO run showed this.
+    It applies to every codec, and the uncapped WER and the number of capped clips are kept.
+    """
     words = [r["words"] for r in rows]
+    capped = [min(r["errors"], r["words"]) for r in rows]
     return {"clips": len(rows),
-            "wer": bootstrap([r["errors"] for r in rows], words),
+            "wer": bootstrap(capped, words),
+            "wer_uncapped": bootstrap([r["errors"] for r in rows], words),
+            "capped_clips": sum(r["errors"] > r["words"] for r in rows),
             "insertions": sum(r["insertions"] for r in rows) / sum(words),
             "sim": bootstrap([r["sim"] for r in rows]),
             "mos": bootstrap([r["mos"] for r in rows]),
@@ -103,6 +112,13 @@ def summarize(rows: list[dict]) -> dict:
 def interval(stat: tuple[float, float, float], digits: int = 2, scale: float = 1.0) -> str:
     mean, low, high = (x * scale for x in stat)
     return f"{mean:.{digits}f} [{low:.{digits}f}, {high:.{digits}f}]"
+
+
+def cap_note(result: dict) -> str:
+    """Says so in the output whenever the cap changed a number."""
+    if not result["capped_clips"]:
+        return ""
+    return f"  ({result['capped_clips']} looping clips capped, uncapped WER {interval(result['wer_uncapped'], 1, 100)} %)"
 
 
 def separated(a: tuple, b: tuple) -> bool:

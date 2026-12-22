@@ -13,7 +13,7 @@ from __future__ import annotations
 from p14_codecs import opus
 from p14_codecs.console import heading, kv, print_table
 from p14_codecs.evalset import eval_clips
-from p14_codecs.scoring import CLEAN, interval, load_results, save_result, score, separated, summarize
+from p14_codecs.scoring import cap_note, CLEAN, interval, load_results, save_result, score, separated, summarize
 from p14_codecs.transport import Setup
 
 RESULTS = "bench.json"
@@ -57,15 +57,15 @@ def run_bench(args) -> None:
 
 def print_one(name: str, result: dict) -> None:
     kv(name, f"{result['kbps']:.2f} kbps  WER {interval(result['wer'], 1, 100)} %  "
-             f"similarity {interval(result['sim'])}  MOS {interval(result['mos'])}")
+             f"similarity {interval(result['sim'])}  MOS {interval(result['mos'])}{cap_note(result)}")
 
 
 def report() -> None:
     results = load_results(RESULTS)
     heading("Quality against bitrate, clean link, mean [95% interval]")
     ordered = sorted(results.items(), key=lambda item: (item[1]["codec"], item[1]["kbps"]))
-    print_table(["codec", "kbps", "WER %", "made-up words %", "speaker similarity", "predicted MOS"],
-                [(n, r["kbps"], interval(r["wer"], 1, 100), 100 * r["insertions"], interval(r["sim"]),
+    print_table(["codec", "kbps", "WER %", "uncapped", "made-up words %", "speaker similarity", "predicted MOS"],
+                [(n, r["kbps"], interval(r["wer"], 1, 100), 100 * r["wer_uncapped"][0], 100 * r["insertions"], interval(r["sim"]),
                   interval(r["mos"])) for n, r in ordered])
     clips = {r["clips"] for r in results.values()}
     kv("clips per row", "/".join(map(str, sorted(clips))), "(one per speaker, LibriSpeech test-clean)")
@@ -84,8 +84,8 @@ def run_semantic(args) -> None:
                                                       "kbps": codec_kbps(setup)}
         save_result(RESULTS, setup.label, results[setup.codebooks])
     heading("Mimi decoded from its first k codebooks, mean [95% interval]")
-    print_table(["codebooks", "kbps", "WER %", "speaker similarity", "predicted MOS"],
-                [(k, r["kbps"], interval(r["wer"], 1, 100), interval(r["sim"]), interval(r["mos"]))
+    print_table(["codebooks", "kbps", "WER %", "uncapped", "speaker similarity", "predicted MOS"],
+                [(k, r["kbps"], interval(r["wer"], 1, 100), 100 * r["wer_uncapped"][0], interval(r["sim"]), interval(r["mos"]))
                  for k, r in results.items()])
     ks = sorted(results)
     for a, b in zip(ks, ks[1:]):

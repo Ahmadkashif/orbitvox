@@ -1,3 +1,5 @@
 $ ./vl -m p14_codecs link --orbit clean
 
 == clean: 0 ms round trip, 0% random loss, 0 ms jitter (estimates) ==
+opus 6 kbps                                    lost 0.0%  WER 9.0 [6.0, 12.0] %  similarity 0.96 [0.95, 0.96]  MOS 1.91 [1.76, 2.07]
+mimi x8                                        lost 0.0%  WER 7.3 [4.9, 9.9] %  similarity 0.98 [0.97, 0.98]  MOS 3.66 [3.55, 3.75]

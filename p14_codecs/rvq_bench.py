@@ -59,10 +59,10 @@ def run_rvq_listen(args) -> None:
             ours = summarize(pool.map(score_one, [(c, stages) for c in clips], chunksize=2))
             save_result("rvq_listen.json", str(stages), ours)
             theirs = mimi[f"mimi x{stages}"]
-            rows += [(stages, who, interval(r["wer"], 1, 100), interval(r["sim"]), interval(r["mos"]))
+            rows += [(stages, who, interval(r["wer"], 1, 100), 100 * r["wer_uncapped"][0], interval(r["sim"]), interval(r["mos"]))
                      for who, r in (("ours", ours), ("Mimi's", theirs))]
     heading("Speech rebuilt through each quantizer, mean [95% interval]")
-    print_table(["stages", "quantizer", "WER %", "speaker similarity", "predicted MOS"], rows)
+    print_table(["stages", "quantizer", "WER %", "uncapped", "speaker similarity", "predicted MOS"], rows)
     last = max(args.stages)
     ours, theirs = load_results("rvq_listen.json")[str(last)], mimi[f"mimi x{last}"]
     print(f"MOS gap at {last} stages: {theirs['mos'][0] - ours['mos'][0]:.2f}"

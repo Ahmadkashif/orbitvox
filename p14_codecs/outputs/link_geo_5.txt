@@ -1,0 +1,5 @@
+$ ./vl -m p14_codecs link --orbit geo --loss-pct 5
+
+== geo: 600 ms round trip, 5% random loss, 5 ms jitter (estimates) ==
+opus 6 kbps                                    lost 5.1%  WER 9.3 [6.6, 12.1] %  similarity 0.95 [0.95, 0.96]  MOS 1.74 [1.61, 1.87]
+mimi x8                                        lost 5.7%  WER 16.0 [12.4, 20.5] %  similarity 0.97 [0.97, 0.98]  MOS 3.25 [3.12, 3.37]

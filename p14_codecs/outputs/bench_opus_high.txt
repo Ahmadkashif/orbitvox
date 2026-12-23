@@ -1,0 +1,4 @@
+$ ./vl -m p14_codecs bench --codec opus --kbps 12 24
+Opus library                                   libopus 1.4
+opus 12 kbps                                   12.00 kbps  WER 5.7 [2.6, 10.1] %  similarity 0.99 [0.99, 0.99]  MOS 3.58 [3.45, 3.70]
+opus 24 kbps                                   24.00 kbps  WER 3.8 [2.2, 5.5] %  similarity 1.00 [1.00, 1.00]  MOS 4.05 [3.94, 4.15]

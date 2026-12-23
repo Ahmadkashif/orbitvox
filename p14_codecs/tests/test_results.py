@@ -41,10 +41,21 @@ def test_own_rvq_is_close_to_mimi_by_ear():
     assert theirs[MEAN] - ours[MEAN] <= MODEST_MOS_GAP
 
 
-def test_words_survive_with_fewer_codebooks_than_the_voice():
-    """[E] WER stays usable at some k where similarity is clearly below its 8-codebook value."""
-    rows = {k: saved("bench.json")[f"mimi x{k}"] for k in (1, 2, 4, 8)}
-    assert any(rows[k]["wer"][MEAN] <= USABLE_WER and rows[k]["sim"][2] < rows[8]["sim"][1] for k in (1, 2, 4))
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason=(
+    "Words and voice go together in Mimi. With 1 codebook WER is 63.6% and similarity 0.62, a stranger's level. "
+    "With 2, similarity is 0.87 and WER 16.9%, just over our 15% limit. With 4, WER is usable but so is the voice."))
+def test_words_stay_usable_while_the_voice_is_lost():
+    """[E] Some small k where WER is usable and similarity is below what one speaker scores against themselves."""
+    same_speaker_low = saved("speaker_scale.json")["same speaker, two sentences"]["sim"][1]
+    rows = [saved("bench.json")[f"mimi x{k}"] for k in (1, 2, 4)]
+    assert any(r["wer"][MEAN] <= USABLE_WER and r["sim"][2] < same_speaker_low for r in rows)
+
+
+def test_two_codebooks_restore_words_faster_than_voice():
+    """What we did find: at 2 codebooks 5 words in 6 are right, and the voice is still not the speaker's."""
+    two = saved("bench.json")["mimi x2"]
+    assert two["wer"][1] < USABLE_WER < two["wer"][2]
+    assert two["sim"][2] < saved("speaker_scale.json")["same speaker, two sentences"]["sim"][1]
 
 
 def test_token_lm_beats_counting_on_every_codebook():

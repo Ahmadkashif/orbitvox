@@ -1,0 +1,3 @@
+$ ./vl -m p14_codecs bench --codec dac --codebooks 8 32
+dac x8                                         6.00 kbps  WER 7.6 [3.6, 13.5] %  similarity 0.99 [0.99, 0.99]  MOS 3.67 [3.54, 3.80]
+dac x32                                        24.00 kbps  WER 3.5 [2.0, 5.2] %  similarity 1.00 [1.00, 1.00]  MOS 4.11 [4.01, 4.20]

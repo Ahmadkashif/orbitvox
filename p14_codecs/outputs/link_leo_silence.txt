@@ -1,0 +1,3 @@
+$ ./vl -m p14_codecs link --orbit leo --codec mimi --conceal silence
+
+== leo: 50 ms round trip, 0% random loss, 10 ms jitter, 300 ms outage once per clip (estimates) ==

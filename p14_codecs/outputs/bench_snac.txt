@@ -1,0 +1,2 @@
+$ ./vl -m p14_codecs bench --codec snac
+snac x3                                        0.98 kbps  WER 8.5 [5.7, 11.4] %  similarity 0.96 [0.95, 0.96]  MOS 3.40 [3.27, 3.52]

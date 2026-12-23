@@ -24,3 +24,7 @@ No EnCodec audio is committed. EnCodec's code is MIT, but the licence of its wei
 | `microsoft/wavlm-base-plus-sv` | CC BY-SA 3.0, from the UniSpeech repo its card links to |
 | `balacoon/utmos` (UTMOS version 1) | MIT. The device string in the TorchScript file was changed from cuda to cpu; the weights are unchanged |
 | libopus 1.4 (system library) | BSD-3-Clause |
+
+## Telemetry in onnxruntime
+
+The shared environment has onnxruntime 1.31.1, which includes a client for Microsoft's telemetry collector and keeps a device ID and an event queue in `~/.cache/Microsoft/DeveloperTools/.onnxruntime/`. `./vl` sets `ORT_DISABLE_TELEMETRY=1`, so any run here that loads onnxruntime, directly or through another library, leaves it off. In a test with a fresh cache folder, that setting stopped it writing either file. Runs made before 24 December 2026 did not have it set.

@@ -1,0 +1,8 @@
+$ ./vl -m p14_codecs sample-lm --codebooks 4
+
+== 8 continuations of a 3 s prompt, 4 codebook(s), mean [95% interval] ==
+source                    predicted MOS      similarity to the prompt voice  words Whisper hears
+------------------------  -----------------  ------------------------------  -------------------
+real speech through Mimi  3.30 [3.15, 3.45]  0.93 [0.91, 0.95]               16.1 [11.9, 23.2]
+our token LM              1.42 [1.38, 1.46]  0.81 [0.76, 0.85]               10.2 [7.0, 14.4]
+unigram codes             1.28 [1.27, 1.30]  0.85 [0.82, 0.88]               14.0 [4.4, 27.4]

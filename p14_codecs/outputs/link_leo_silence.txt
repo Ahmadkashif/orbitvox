@@ -1,0 +1,4 @@
+$ ./vl -m p14_codecs link --orbit leo --codec mimi --conceal silence
+
+== leo: 50 ms round trip, 0% random loss, 10 ms jitter, 300 ms outage once per clip (estimates) ==
+mimi x8, conceal silence                       lost 4.7%  WER 18.7 [13.6, 25.3] %  similarity 0.97 [0.97, 0.98]  MOS 3.48 [3.39, 3.57]  (1 looping clips capped, uncapped WER 39.0 [13.6, 88.3] %)

@@ -1,0 +1,2 @@
+$ ./vl -m p14_codecs bitrate --frame-rate 12.5 --codebooks 8 --bits 11
+12.5 frames/s x 8 codebooks x 11 bits          1.10 kbps

@@ -1,1 +1,3 @@
 # Extra packages this build installed into the shared voicelab environment, pinned, one per line.
+einops==0.8.2  # needed by snac
+snac==1.2.1    # SNAC codec, MIT

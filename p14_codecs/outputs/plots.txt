@@ -1,0 +1,6 @@
+$ ./vl -m p14_codecs plots
+plot                                           p14_codecs/outputs/rate_quality.png
+plot                                           p14_codecs/outputs/semantic.png
+plot                                           p14_codecs/outputs/sweep.png
+plot                                           p14_codecs/outputs/rvq.png
+plot                                           p14_codecs/outputs/token_lm.png

@@ -1,0 +1,10 @@
+$ ./vl -m pytest p14_codecs -q -rxs --durations=3 -p no:warnings
+...............xx........................................                [100%]
+============================= slowest 3 durations ==============================
+33.95s call     p14_codecs/tests/test_models.py::test_thread_limit_does_not_change_scores
+24.50s call     p14_codecs/tests/test_models.py::test_mimi_link_delay_alone_changes_nothing
+22.34s call     p14_codecs/tests/test_models.py::test_mos_falls_as_noise_rises
+=========================== short test summary info ============================
+XFAIL p14_codecs/tests/test_results.py::test_own_rvq_is_close_to_mimi_by_ear - Our 8-stage RVQ scores MOS 2.98 and Mimi's own 3.66, a gap of 0.68 against our 0.5 limit, though its squared error is lower. Ours was trained for that error only, and Mimi's was trained for sound.
+XFAIL p14_codecs/tests/test_results.py::test_words_stay_usable_while_the_voice_is_lost - Words and voice go together in Mimi. With 1 codebook WER is 63.6% and similarity 0.62, a stranger's level. With 2, similarity is 0.87 and WER 16.9%, just over our 15% limit. With 4, WER is usable but so is the voice.
+55 passed, 2 xfailed in 189.83s (0:03:09)

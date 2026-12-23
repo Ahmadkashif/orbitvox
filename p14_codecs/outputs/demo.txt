@@ -1,0 +1,125 @@
+$ ./vl -m p14_codecs demo --no-pause --no-play
+
+==============================================================================
+ STEP 1 of 7  The sentence
+==============================================================================
+A reader from LibriSpeech. Everything after this is the same sentence.
+
+  text: on the mast already i see the light play of a lambent saint elmo is fire the outstretched sail catches not a breath of wind and hangs like a sheet of lead
+length                                         9.99 s
+uncompressed                                   256.00 kbps
+  audio: original   (data/p14_cache/demo/original.wav)
+
+==============================================================================
+ STEP 2 of 7  A clean link
+==============================================================================
+Opus at 6 kbps against Mimi at 1.1 kbps. Nothing is lost.
+
+
+  opus 6 kbps: 6.0 kbps of speech, 22.0 on the wire
+  one mark is 80 ms ('.' means a packet was lost): ##############################################################################################################################
+  heard: on the mast already i see the light play of a limon that is seen air will fire the outstretched sill catches not a breath of wind and hangs like a sheet of lead
+  7 wrong of 32 words, one-way delay about 120 ms
+  audio: opus 6 kbps, clean   (data/p14_cache/demo/clean-opus.wav)
+
+  mimi x8: 1.1 kbps of speech, 5.1 on the wire
+  one mark is 80 ms ('.' means a packet was lost): #############################################################################################################################
+  heard: on the mast already i see the light play of a laminate saint airwell is fire the outstretched sail catches not a breath of wind and hangs like a sheet of lead
+  2 wrong of 32 words, one-way delay about 180 ms
+  audio: mimi x8, clean   (data/p14_cache/demo/clean-mimi.wav)
+
+==============================================================================
+ STEP 3 of 7  GEO: far away, with some loss
+==============================================================================
+600 ms round trip, 5% random loss, 5 ms jitter (estimates).
+The distance adds delay. It does not touch the sound. Only the lost packets do.
+
+
+  opus 6 kbps: 6.0 kbps of speech, 22.0 on the wire
+  one mark is 80 ms ('.' means a packet was lost): ###.##########.##################.###..##.#######.#######..###.##.########################.###########.####.##.####.##########
+  heard: on the mast already i see the light play of alignment at saint erwels fire the outstretched sill catches not a breath of wind and hangs like a sheet of lead
+  5 wrong of 32 words, one-way delay about 420 ms
+  audio: opus 6 kbps, geo   (data/p14_cache/demo/geo-opus.wav)
+
+  mimi x8: 1.1 kbps of speech, 5.1 on the wire
+  one mark is 80 ms ('.' means a packet was lost): #############.############################################.##################################################################
+  heard: on the masks already i see the light play of a lamont saint airwood is fire the outstretched sail catches not a breath of wind and hangs like a sheet of lead
+  3 wrong of 32 words, one-way delay about 480 ms
+  audio: mimi x8, geo   (data/p14_cache/demo/geo-mimi.wav)
+
+==============================================================================
+ STEP 4 of 7  LEO: a handover mid-sentence
+==============================================================================
+50 ms round trip, 0% random loss, 10 ms jitter, 300 ms outage once per clip (estimates).
+The link is quick, then gone for a moment. Both codecs lose the same moment.
+
+
+  opus 6 kbps: 6.0 kbps of speech, 22.0 on the wire
+  one mark is 80 ms ('.' means a packet was lost): #####################################################################################.....####################################
+  heard: on the mast already i see the light play of a laminous saint airwell is fire the outstretched sill catches the breath of wind and hangs like a sheet of lead
+  5 wrong of 32 words, one-way delay about 145 ms
+  audio: opus 6 kbps, leo   (data/p14_cache/demo/leo-opus.wav)
+
+  mimi x8: 1.1 kbps of speech, 5.1 on the wire
+  one mark is 80 ms ('.' means a packet was lost): ######################################################################################....###################################
+  heard: on the mast already i see the light play of a laminate saint airwell is fire the outstretched sail catches nah nah nah of wind and hangs like a sheet of lead
+  5 wrong of 32 words, one-way delay about 205 ms
+  audio: mimi x8, leo   (data/p14_cache/demo/leo-mimi.wav)
+
+==============================================================================
+ STEP 5 of 7  The customer table
+==============================================================================
+One sentence proves little. These are saved results over 40 speakers.
+
+
+== The customer table, mean [95% interval] ==
+link                    codec                         codec kbps  wire kbps  lost %  WER %              uncapped  speaker similarity  MOS                one-way delay ms
+----------------------  ----------------------------  ----------  ---------  ------  -----------------  --------  ------------------  -----------------  ----------------
+clean, 0% loss          mimi x8                             1.10       5.10    0.00  7.3 [4.9, 9.9]         7.32  0.98 [0.97, 0.98]   3.66 [3.55, 3.75]               180
+clean, 0% loss          opus 6 kbps                         6.00      22.00    0.00  9.0 [6.0, 12.0]        8.96  0.96 [0.95, 0.96]   1.91 [1.76, 2.07]               120
+geo, 0% loss            mimi x8                             1.10       5.10    0.00  7.3 [4.9, 9.9]         7.32  0.98 [0.97, 0.98]   3.66 [3.55, 3.75]               480
+geo, 0% loss            opus 6 kbps                         6.00      22.00    0.00  9.0 [6.0, 12.0]        8.96  0.96 [0.95, 0.96]   1.91 [1.76, 2.07]               420
+geo, 1% loss            mimi x8                             1.10       5.10    0.92  9.1 [6.6, 11.8]        9.09  0.98 [0.97, 0.98]   3.59 [3.48, 3.69]               480
+geo, 1% loss            opus 6 kbps                         6.00      22.00    1.01  8.5 [5.7, 11.3]        8.46  0.95 [0.95, 0.96]   1.89 [1.74, 2.04]               420
+geo, 5% loss in bursts  mimi x8                             1.10       5.10    5.72  17.6 [12.9, 23.6]     26.64  0.97 [0.97, 0.98]   3.36 [3.22, 3.50]               480
+geo, 5% loss in bursts  opus 6 kbps                         6.00      22.00    5.38  14.6 [10.8, 18.8]     14.65  0.95 [0.95, 0.96]   1.82 [1.68, 1.97]               420
+geo, 5% loss            mimi x8                             1.10       5.10    5.66  16.0 [12.4, 20.5]     16.04  0.97 [0.97, 0.98]   3.25 [3.12, 3.37]               480
+geo, 5% loss            opus 6 kbps                         6.00      22.00    5.09  9.3 [6.6, 12.1]        9.34  0.95 [0.95, 0.96]   1.74 [1.61, 1.87]               420
+geo, 5% loss            opus 6 kbps, 3 frames/packet        6.00      11.33    5.33  11.9 [8.9, 15.3]      11.87  0.95 [0.95, 0.96]   1.77 [1.64, 1.89]               460
+leo, 300 ms outage      mimi x8                             1.10       5.10    4.70  25.4 [19.0, 33.2]     59.09  0.97 [0.97, 0.98]   3.35 [3.26, 3.44]               205
+leo, 300 ms outage      mimi x8, conceal silence            1.10       5.10    4.70  18.7 [13.6, 25.3]     39.02  0.97 [0.97, 0.98]   3.48 [3.39, 3.57]               205
+leo, 300 ms outage      opus 6 kbps                         6.00      22.00    4.70  15.7 [12.7, 18.7]     15.66  0.95 [0.95, 0.96]   1.84 [1.70, 1.98]               145
+Loss, jitter, outage and playout values are estimates, not measurements of any operator's network.
+Wire kbps adds 40 bytes of IPv4, UDP and RTP headers to every packet.
+
+loss | mimi x8: WER passes 15% at              5 % loss
+loss | opus 6 kbps: WER passes 15% at          18 % loss
+outage | mimi x8: WER passes 15% at            188 ms outage
+outage | opus 6 kbps: WER passes 15% at        276 ms outage
+
+==============================================================================
+ STEP 6 of 7  Words first, voice later
+==============================================================================
+Mimi decoded from its first 1, 2 and 8 codebooks.
+
+  audio: 1 codebook(s)   (data/p14_cache/demo/mimi-1.wav)
+  audio: 2 codebook(s)   (data/p14_cache/demo/mimi-2.wav)
+  audio: 8 codebook(s)   (data/p14_cache/demo/mimi-8.wav)
+
+codebooks  WER %              speaker similarity
+---------  -----------------  ------------------
+        1  63.6 [57.0, 70.5]  0.62 [0.57, 0.67]
+        2  16.9 [12.9, 21.3]  0.87 [0.85, 0.89]
+        8  7.3 [4.9, 9.9]     0.98 [0.97, 0.98]
+
+==============================================================================
+ STEP 7 of 7  A language model that speaks
+==============================================================================
+3 seconds of a real voice, then 4 seconds our small GPT made up.
+It read 5 hours of speech, so expect the sound of talking without real words.
+
+tokens in, tokens out                          152 in, 200 out
+  audio: prompt, then the model   (data/p14_cache/demo/token-lm.wav)
+
+What this does not prove: the customer's problem is a router that mistakes a handover for a dead link.
+This build measures codecs. It does not steer traffic.

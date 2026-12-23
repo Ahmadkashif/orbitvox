@@ -1,0 +1,2 @@
+$ ./vl -m p14_codecs bench --codec encodec --codebooks 8
+encodec x8                                     6.00 kbps  WER 5.2 [3.2, 7.2] %  similarity 0.98 [0.98, 0.99]  MOS 3.14 [2.99, 3.28]

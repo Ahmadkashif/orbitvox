@@ -1,0 +1,4 @@
+$ ./vl -m p14_codecs link --orbit geo --loss-pct 5 --codec opus --frames-per-packet 3
+
+== geo: 600 ms round trip, 5% random loss, 5 ms jitter (estimates) ==
+opus 6 kbps, 3 frames/packet                   lost 5.3%  WER 11.9 [8.9, 15.3] %  similarity 0.95 [0.95, 0.96]  MOS 1.77 [1.64, 1.89]

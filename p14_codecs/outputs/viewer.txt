@@ -1,0 +1,7 @@
+$ ./vl -m p14_codecs viewer
+sentence                                       ON THE MAST ALREADY I SEE THE LIGHT PLAY OF A LAMBENT SAINT ELMO'S FIRE THE OUTSTRETCHED SAIL CATCHES NOT A BREATH OF WIND AND HANGS LIKE A SHEET OF LEAD
+token grid                                     8 codebooks x 125 frames of 80 ms
+codebook 0, first 12 frames                    1049 127 1880 1031 1031 1272 1093 1902 1686 796 1222 2027
+codebook 1, first 12 frames                    1700 243 243 243 243 1012 1556 1499 117 697 1677 799
+codebook 2, first 12 frames                    1626 783 1178 1178 1178 1314 1523 1660 951 258 1927 1368
+page                                           p14_codecs/outputs/token_viewer.html

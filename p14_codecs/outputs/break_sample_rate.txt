@@ -1,0 +1,11 @@
+$ ./vl -m p14_codecs break --inject sample-rate --no-play
+
+== Fault: sample-rate ==
+look for                                       16 kHz audio fed to a 24 kHz codec as if it matched: fast and high
+what changed                                   0.67 of the original length
+healthy transcript: on the mast already i see the light play of a laminate saint airwell is fire the outstretc
+broken transcript: on the mast already i see the light play and the land of saint eylos fire the outstretched
+version  seconds  WER %  speaker similarity  predicted MOS
+-------  -------  -----  ------------------  -------------
+healthy     9.99   6.25                0.98           3.79
+broken      6.66  18.75                0.25           2.77

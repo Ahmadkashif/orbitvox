@@ -1,0 +1,25 @@
+$ ./vl -m p14_codecs train-lm --codebooks 8 --context 500
+training tokens                                1,731,226
+held-out tokens                                192,613 from speakers never trained on
+model                                          7.48 M parameters, 5.0 s of context
+step   100  training loss 8.145  held-out loss 8.361  2.5 min
+step   200  training loss 6.541  held-out loss 6.794  6.0 min
+step   300  training loss 6.351  held-out loss 6.604  9.3 min
+step   400  training loss 6.151  held-out loss 6.435  12.8 min
+step   500  training loss 6.463  held-out loss 6.298  16.4 min
+step   538  training loss 6.213  held-out loss 6.260  18.0 min
+
+== Perplexity on held-out speakers (2048 = pure guessing, lower is better) ==
+codebook  our GPT  unigram baseline
+--------  -------  ----------------
+       0   289.15            979.59
+       1   243.72            928.19
+       2   449.14            984.26
+       3   581.93           1062.51
+       4   609.63           1051.56
+       5   662.19           1097.42
+       6   673.45           1108.78
+       7   693.40           1116.46
+training time                                  18.00 min on 8 logical CPUs that share physical cores with other work
+
+[machine load before: cores0-7 busy 36% | after: cores0-7 busy 40%]

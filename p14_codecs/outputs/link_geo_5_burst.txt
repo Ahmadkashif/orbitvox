@@ -1,0 +1,5 @@
+$ ./vl -m p14_codecs link --orbit geo --loss-pct 5 --loss-model burst
+
+== geo: 600 ms round trip, 5% burst loss, 5 ms jitter (estimates) ==
+opus 6 kbps                                    lost 5.4%  WER 14.6 [10.8, 18.8] %  similarity 0.95 [0.95, 0.96]  MOS 1.82 [1.68, 1.97]
+mimi x8                                        lost 5.7%  WER 17.6 [12.9, 23.6] %  similarity 0.97 [0.97, 0.98]  MOS 3.36 [3.22, 3.50]  (1 looping clips capped, uncapped WER 26.6 [13.1, 52.8] %)

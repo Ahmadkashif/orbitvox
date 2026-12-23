@@ -1,0 +1,18 @@
+$ ./vl -m p14_codecs rvq --init random --no-dead-code-reset
+training latents                               216,098 of 512 numbers each
+held-out latents                               24,044 from speakers never trained on
+
+== Error left on held-out latents (1.00 = nothing explained) ==
+stages  kbps  ours  Mimi's quantizer  our codes in use
+------  ----  ----  ----------------  ----------------
+     1  0.14  0.58              0.99               169
+     2  0.28  0.47              0.53               369
+     3  0.41  0.41              0.48               392
+     4  0.55  0.37              0.45               466
+     5  0.69  0.34              0.42               495
+     6  0.82  0.31              0.41               516
+     7  0.96  0.29              0.39               485
+     8  1.10  0.28              0.38               492
+Mimi's quantizer was trained for how speech sounds, not for this error, so a lower number is not a win.
+
+[machine load before: cores0-7 busy 38% | after: cores0-7 busy 37%]

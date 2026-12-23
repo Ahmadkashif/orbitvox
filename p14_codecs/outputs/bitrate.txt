@@ -1,0 +1,19 @@
+$ ./vl -m p14_codecs bitrate
+
+== Codec rate: codes per second x bits per code ==
+codec    codebooks  codes/s  bits  computed kbps  published kbps
+-------  ---------  -------  ----  -------------  --------------
+mimi             8   100.00    11           1.10            1.10
+encodec          8   600.00    10           6.00            6.00
+dac             32  2400.00    10          24.00           24.00
+snac             3    82.03    12           0.98            0.98
+
+== Rate on the wire: every packet adds 40 header bytes ==
+codec        frames/packet  packet ms  wire kbps  speech share %
+-----------  -------------  ---------  ---------  --------------
+opus 6 kbps              1         20      22.00              27
+opus 6 kbps              2         40      14.00              43
+opus 6 kbps              3         60      11.33              53
+mimi x8                  1         80       5.10              22
+mimi x8                  2        160       3.10              35
+mimi x8                  3        240       2.43              45

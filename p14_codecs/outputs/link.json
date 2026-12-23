@@ -1,0 +1,688 @@
+{
+ "0 ms round trip, 0% random loss, 0 ms jitter | mimi x8": {
+  "capped_clips": 0,
+  "clips": 40,
+  "codec_kbps": 1.1,
+  "insertions": 0.008838383838383838,
+  "link": {
+   "jitter_ms": 0.0,
+   "loss_model": "random",
+   "loss_pct": 0.0,
+   "name": "clean",
+   "outage_ms": 0.0,
+   "outage_period_s": 0.0,
+   "playout_ms": 100.0,
+   "rtt_ms": 0.0
+  },
+  "lost": 0.0,
+  "mos": [
+   3.6559908211231233,
+   3.5505844098329544,
+   3.7546147423982617
+  ],
+  "mouth_to_ear_ms": 180.0,
+  "setup": {
+   "codebooks": 8,
+   "codec": "mimi",
+   "conceal": "repeat",
+   "fec": false,
+   "frames_per_packet": 1,
+   "header_bytes": 40,
+   "kbps": 6.0
+  },
+  "sim": [
+   0.9759839251637459,
+   0.9719639898464084,
+   0.979542459398508
+  ],
+  "variant": "mimi x8",
+  "wer": [
+   0.07323232323232323,
+   0.04894005847953216,
+   0.09910189219659342
+  ],
+  "wer_uncapped": [
+   0.07323232323232323,
+   0.04894005847953216,
+   0.09910189219659342
+  ],
+  "wire_kbps": 5.1
+ },
+ "0 ms round trip, 0% random loss, 0 ms jitter | opus 6 kbps": {
+  "capped_clips": 0,
+  "clips": 40,
+  "codec_kbps": 6.0,
+  "insertions": 0.017676767676767676,
+  "link": {
+   "jitter_ms": 0.0,
+   "loss_model": "random",
+   "loss_pct": 0.0,
+   "name": "clean",
+   "outage_ms": 0.0,
+   "outage_period_s": 0.0,
+   "playout_ms": 100.0,
+   "rtt_ms": 0.0
+  },
+  "lost": 0.0,
+  "mos": [
+   1.914105623960495,
+   1.759771079644561,
+   2.0712726048380135
+  ],
+  "mouth_to_ear_ms": 120.0,
+  "setup": {
+   "codebooks": null,
+   "codec": "opus",
+   "conceal": "repeat",
+   "fec": false,
+   "frames_per_packet": 1,
+   "header_bytes": 40,
+   "kbps": 6.0
+  },
+  "sim": [
+   0.9551456704735756,
+   0.9480330126732588,
+   0.9614327448233962
+  ],
+  "variant": "opus 6 kbps",
+  "wer": [
+   0.08964646464646464,
+   0.059758501661318415,
+   0.12041932586846027
+  ],
+  "wer_uncapped": [
+   0.08964646464646464,
+   0.059758501661318415,
+   0.12041932586846027
+  ],
+  "wire_kbps": 22.0
+ },
+ "50 ms round trip, 0% random loss, 10 ms jitter, 300 ms outage once per clip | mimi x8": {
+  "capped_clips": 3,
+  "clips": 40,
+  "codec_kbps": 1.1,
+  "insertions": 0.41919191919191917,
+  "link": {
+   "jitter_ms": 10,
+   "loss_model": "random",
+   "loss_pct": 0.0,
+   "name": "leo",
+   "outage_ms": 300,
+   "outage_period_s": 0.0,
+   "playout_ms": 100.0,
+   "rtt_ms": 50
+  },
+  "lost": 0.04701349507331881,
+  "mos": [
+   3.3499905586242678,
+   3.2563579340279105,
+   3.443893683999777
+  ],
+  "mouth_to_ear_ms": 205.0,
+  "setup": {
+   "codebooks": 8,
+   "codec": "mimi",
+   "conceal": "repeat",
+   "fec": false,
+   "frames_per_packet": 1,
+   "header_bytes": 40,
+   "kbps": 6.0
+  },
+  "sim": [
+   0.9734290316700935,
+   0.9692067790403962,
+   0.9775211922079324
+  ],
+  "variant": "mimi x8",
+  "wer": [
+   0.2537878787878788,
+   0.18958268084662136,
+   0.33169577950865925
+  ],
+  "wer_uncapped": [
+   0.5909090909090909,
+   0.20121309177893223,
+   1.1445046861138188
+  ],
+  "wire_kbps": 5.1
+ },
+ "50 ms round trip, 0% random loss, 10 ms jitter, 300 ms outage once per clip | mimi x8, conceal silence": {
+  "capped_clips": 1,
+  "clips": 40,
+  "codec_kbps": 1.1,
+  "insertions": 0.24368686868686867,
+  "link": {
+   "jitter_ms": 10,
+   "loss_model": "random",
+   "loss_pct": 0.0,
+   "name": "leo",
+   "outage_ms": 300,
+   "outage_period_s": 0.0,
+   "playout_ms": 100.0,
+   "rtt_ms": 50
+  },
+  "lost": 0.04701349507331881,
+  "mos": [
+   3.479385185241699,
+   3.3855049765110015,
+   3.567057623118162
+  ],
+  "mouth_to_ear_ms": 205.0,
+  "setup": {
+   "codebooks": null,
+   "codec": "mimi",
+   "conceal": "silence",
+   "fec": false,
+   "frames_per_packet": 1,
+   "header_bytes": 40,
+   "kbps": 6.0
+  },
+  "sim": [
+   0.9742196172475814,
+   0.9703246237710118,
+   0.9778555755317212
+  ],
+  "variant": "mimi x8, conceal silence",
+  "wer": [
+   0.18686868686868688,
+   0.13569013253785,
+   0.2532146261083182
+  ],
+  "wer_uncapped": [
+   0.39015151515151514,
+   0.13569013253785,
+   0.8831510771535268
+  ],
+  "wire_kbps": 5.1
+ },
+ "50 ms round trip, 0% random loss, 10 ms jitter, 300 ms outage once per clip | opus 6 kbps": {
+  "capped_clips": 0,
+  "clips": 40,
+  "codec_kbps": 6.0,
+  "insertions": 0.016414141414141416,
+  "link": {
+   "jitter_ms": 10,
+   "loss_model": "random",
+   "loss_pct": 0.0,
+   "name": "leo",
+   "outage_ms": 300,
+   "outage_period_s": 0.0,
+   "playout_ms": 100.0,
+   "rtt_ms": 50
+  },
+  "lost": 0.04701842111249135,
+  "mos": [
+   1.8384073942899704,
+   1.6976005416363478,
+   1.9791224513947963
+  ],
+  "mouth_to_ear_ms": 145.0,
+  "setup": {
+   "codebooks": null,
+   "codec": "opus",
+   "conceal": "repeat",
+   "fec": false,
+   "frames_per_packet": 1,
+   "header_bytes": 40,
+   "kbps": 6.0
+  },
+  "sim": [
+   0.9533430352807045,
+   0.9459317667037248,
+   0.9599593726545572
+  ],
+  "variant": "opus 6 kbps",
+  "wer": [
+   0.15656565656565657,
+   0.12662490220659622,
+   0.18666929329583895
+  ],
+  "wer_uncapped": [
+   0.15656565656565657,
+   0.12662490220659622,
+   0.18666929329583895
+  ],
+  "wire_kbps": 22.0
+ },
+ "600 ms round trip, 0% random loss, 5 ms jitter | mimi x8": {
+  "capped_clips": 0,
+  "clips": 40,
+  "codec_kbps": 1.1,
+  "insertions": 0.008838383838383838,
+  "link": {
+   "jitter_ms": 5,
+   "loss_model": "random",
+   "loss_pct": 0.0,
+   "name": "geo",
+   "outage_ms": 0.0,
+   "outage_period_s": 0.0,
+   "playout_ms": 100.0,
+   "rtt_ms": 600
+  },
+  "lost": 0.0,
+  "mos": [
+   3.6559898018836976,
+   3.550575530976057,
+   3.7546192307770254
+  ],
+  "mouth_to_ear_ms": 480.0,
+  "setup": {
+   "codebooks": 8,
+   "codec": "mimi",
+   "conceal": "repeat",
+   "fec": false,
+   "frames_per_packet": 1,
+   "header_bytes": 40,
+   "kbps": 6.0
+  },
+  "sim": [
+   0.9759839281439782,
+   0.9719639844074845,
+   0.9795424561575055
+  ],
+  "variant": "mimi x8",
+  "wer": [
+   0.07323232323232323,
+   0.04894005847953216,
+   0.09910189219659342
+  ],
+  "wer_uncapped": [
+   0.07323232323232323,
+   0.04894005847953216,
+   0.09910189219659342
+  ],
+  "wire_kbps": 5.1
+ },
+ "600 ms round trip, 0% random loss, 5 ms jitter | opus 6 kbps": {
+  "capped_clips": 0,
+  "clips": 40,
+  "codec_kbps": 6.0,
+  "insertions": 0.017676767676767676,
+  "link": {
+   "jitter_ms": 5,
+   "loss_model": "random",
+   "loss_pct": 0.0,
+   "name": "geo",
+   "outage_ms": 0.0,
+   "outage_period_s": 0.0,
+   "playout_ms": 100.0,
+   "rtt_ms": 600
+  },
+  "lost": 0.0,
+  "mos": [
+   1.9141068816184998,
+   1.7597721675783395,
+   2.071273788586258
+  ],
+  "mouth_to_ear_ms": 420.0,
+  "setup": {
+   "codebooks": null,
+   "codec": "opus",
+   "conceal": "repeat",
+   "fec": false,
+   "frames_per_packet": 1,
+   "header_bytes": 40,
+   "kbps": 6.0
+  },
+  "sim": [
+   0.9551456794142723,
+   0.9480330047011375,
+   0.9614327609911562
+  ],
+  "variant": "opus 6 kbps",
+  "wer": [
+   0.08964646464646464,
+   0.059758501661318415,
+   0.12041932586846027
+  ],
+  "wer_uncapped": [
+   0.08964646464646464,
+   0.059758501661318415,
+   0.12041932586846027
+  ],
+  "wire_kbps": 22.0
+ },
+ "600 ms round trip, 1% random loss, 5 ms jitter | mimi x8": {
+  "capped_clips": 0,
+  "clips": 40,
+  "codec_kbps": 1.1,
+  "insertions": 0.011363636363636364,
+  "link": {
+   "jitter_ms": 5,
+   "loss_model": "random",
+   "loss_pct": 1.0,
+   "name": "geo",
+   "outage_ms": 0.0,
+   "outage_period_s": 0.0,
+   "playout_ms": 100.0,
+   "rtt_ms": 600
+  },
+  "lost": 0.009208375287130274,
+  "mos": [
+   3.5869005620479584,
+   3.477046969532967,
+   3.6905571119487286
+  ],
+  "mouth_to_ear_ms": 480.0,
+  "setup": {
+   "codebooks": 8,
+   "codec": "mimi",
+   "conceal": "repeat",
+   "fec": false,
+   "frames_per_packet": 1,
+   "header_bytes": 40,
+   "kbps": 6.0
+  },
+  "sim": [
+   0.9758873879909515,
+   0.9719766077026725,
+   0.9793882133811712
+  ],
+  "variant": "mimi x8",
+  "wer": [
+   0.09090909090909091,
+   0.06589124487004104,
+   0.1184053620774319
+  ],
+  "wer_uncapped": [
+   0.09090909090909091,
+   0.06589124487004104,
+   0.1184053620774319
+  ],
+  "wire_kbps": 5.1
+ },
+ "600 ms round trip, 1% random loss, 5 ms jitter | opus 6 kbps": {
+  "capped_clips": 0,
+  "clips": 40,
+  "codec_kbps": 6.0,
+  "insertions": 0.017676767676767676,
+  "link": {
+   "jitter_ms": 5,
+   "loss_model": "random",
+   "loss_pct": 1.0,
+   "name": "geo",
+   "outage_ms": 0.0,
+   "outage_period_s": 0.0,
+   "playout_ms": 100.0,
+   "rtt_ms": 600
+  },
+  "lost": 0.01008610516808807,
+  "mos": [
+   1.8866342216730119,
+   1.737067200616002,
+   2.0365873838216064
+  ],
+  "mouth_to_ear_ms": 420.0,
+  "setup": {
+   "codebooks": null,
+   "codec": "opus",
+   "conceal": "repeat",
+   "fec": false,
+   "frames_per_packet": 1,
+   "header_bytes": 40,
+   "kbps": 6.0
+  },
+  "sim": [
+   0.9547060921788215,
+   0.9474648099765182,
+   0.9609745440259576
+  ],
+  "variant": "opus 6 kbps",
+  "wer": [
+   0.0845959595959596,
+   0.05684388236234317,
+   0.11282199710564399
+  ],
+  "wer_uncapped": [
+   0.0845959595959596,
+   0.05684388236234317,
+   0.11282199710564399
+  ],
+  "wire_kbps": 22.0
+ },
+ "600 ms round trip, 5% burst loss, 5 ms jitter | mimi x8": {
+  "capped_clips": 1,
+  "clips": 40,
+  "codec_kbps": 1.1,
+  "insertions": 0.11868686868686869,
+  "link": {
+   "jitter_ms": 5,
+   "loss_model": "burst",
+   "loss_pct": 5.0,
+   "name": "geo",
+   "outage_ms": 0.0,
+   "outage_period_s": 0.0,
+   "playout_ms": 100.0,
+   "rtt_ms": 600
+  },
+  "lost": 0.05716801249889915,
+  "mos": [
+   3.3599872827529906,
+   3.2163233572244643,
+   3.4986008773744106
+  ],
+  "mouth_to_ear_ms": 480.0,
+  "setup": {
+   "codebooks": 8,
+   "codec": "mimi",
+   "conceal": "repeat",
+   "fec": false,
+   "frames_per_packet": 1,
+   "header_bytes": 40,
+   "kbps": 6.0
+  },
+  "sim": [
+   0.9737974524497985,
+   0.9693040257319807,
+   0.9779550031200052
+  ],
+  "variant": "mimi x8",
+  "wer": [
+   0.1755050505050505,
+   0.12934614717112114,
+   0.23595760649382821
+  ],
+  "wer_uncapped": [
+   0.26641414141414144,
+   0.1305454648654785,
+   0.5279542305500879
+  ],
+  "wire_kbps": 5.1
+ },
+ "600 ms round trip, 5% burst loss, 5 ms jitter | opus 6 kbps": {
+  "capped_clips": 0,
+  "clips": 40,
+  "codec_kbps": 6.0,
+  "insertions": 0.011363636363636364,
+  "link": {
+   "jitter_ms": 5,
+   "loss_model": "burst",
+   "loss_pct": 5.0,
+   "name": "geo",
+   "outage_ms": 0.0,
+   "outage_period_s": 0.0,
+   "playout_ms": 100.0,
+   "rtt_ms": 600
+  },
+  "lost": 0.0537634132663616,
+  "mos": [
+   1.822739627957344,
+   1.681144425794482,
+   1.9656417528539893
+  ],
+  "mouth_to_ear_ms": 420.0,
+  "setup": {
+   "codebooks": null,
+   "codec": "opus",
+   "conceal": "repeat",
+   "fec": false,
+   "frames_per_packet": 1,
+   "header_bytes": 40,
+   "kbps": 6.0
+  },
+  "sim": [
+   0.9533932000398636,
+   0.9463573526963591,
+   0.9597247102111578
+  ],
+  "variant": "opus 6 kbps",
+  "wer": [
+   0.14646464646464646,
+   0.1081374240583232,
+   0.18818728714823443
+  ],
+  "wer_uncapped": [
+   0.14646464646464646,
+   0.1081374240583232,
+   0.18818728714823443
+  ],
+  "wire_kbps": 22.0
+ },
+ "600 ms round trip, 5% random loss, 5 ms jitter | mimi x8": {
+  "capped_clips": 0,
+  "clips": 40,
+  "codec_kbps": 1.1,
+  "insertions": 0.026515151515151516,
+  "link": {
+   "jitter_ms": 5,
+   "loss_model": "random",
+   "loss_pct": 5.0,
+   "name": "geo",
+   "outage_ms": 0.0,
+   "outage_period_s": 0.0,
+   "playout_ms": 100.0,
+   "rtt_ms": 600
+  },
+  "lost": 0.05664902494063519,
+  "mos": [
+   3.2474957942962646,
+   3.12069295078516,
+   3.368810158520937
+  ],
+  "mouth_to_ear_ms": 480.0,
+  "setup": {
+   "codebooks": 8,
+   "codec": "mimi",
+   "conceal": "repeat",
+   "fec": false,
+   "frames_per_packet": 1,
+   "header_bytes": 40,
+   "kbps": 6.0
+  },
+  "sim": [
+   0.9706599324941635,
+   0.9654715858772397,
+   0.9753131309896708
+  ],
+  "variant": "mimi x8",
+  "wer": [
+   0.16035353535353536,
+   0.12372277540048278,
+   0.20516316286183833
+  ],
+  "wer_uncapped": [
+   0.16035353535353536,
+   0.12372277540048278,
+   0.20516316286183833
+  ],
+  "wire_kbps": 5.1
+ },
+ "600 ms round trip, 5% random loss, 5 ms jitter | opus 6 kbps": {
+  "capped_clips": 0,
+  "clips": 40,
+  "codec_kbps": 6.0,
+  "insertions": 0.010101010101010102,
+  "link": {
+   "jitter_ms": 5,
+   "loss_model": "random",
+   "loss_pct": 5.0,
+   "name": "geo",
+   "outage_ms": 0.0,
+   "outage_period_s": 0.0,
+   "playout_ms": 100.0,
+   "rtt_ms": 600
+  },
+  "lost": 0.05088346725456118,
+  "mos": [
+   1.7403692841529845,
+   1.611306534782052,
+   1.8718382495641708
+  ],
+  "mouth_to_ear_ms": 420.0,
+  "setup": {
+   "codebooks": null,
+   "codec": "opus",
+   "conceal": "repeat",
+   "fec": false,
+   "frames_per_packet": 1,
+   "header_bytes": 40,
+   "kbps": 6.0
+  },
+  "sim": [
+   0.9543893367052079,
+   0.947159985601902,
+   0.9610018949583173
+  ],
+  "variant": "opus 6 kbps",
+  "wer": [
+   0.09343434343434344,
+   0.0664291998791874,
+   0.12125004074315515
+  ],
+  "wer_uncapped": [
+   0.09343434343434344,
+   0.0664291998791874,
+   0.12125004074315515
+  ],
+  "wire_kbps": 22.0
+ },
+ "600 ms round trip, 5% random loss, 5 ms jitter | opus 6 kbps, 3 frames/packet": {
+  "capped_clips": 0,
+  "clips": 40,
+  "codec_kbps": 6.0,
+  "insertions": 0.017676767676767676,
+  "link": {
+   "jitter_ms": 5,
+   "loss_model": "random",
+   "loss_pct": 5.0,
+   "name": "geo",
+   "outage_ms": 0.0,
+   "outage_period_s": 0.0,
+   "playout_ms": 100.0,
+   "rtt_ms": 600
+  },
+  "lost": 0.05331944275821683,
+  "mos": [
+   1.7659251034259795,
+   1.6352989076822997,
+   1.8935834877192972
+  ],
+  "mouth_to_ear_ms": 460.0,
+  "setup": {
+   "codebooks": null,
+   "codec": "opus",
+   "conceal": "repeat",
+   "fec": false,
+   "frames_per_packet": 3,
+   "header_bytes": 40,
+   "kbps": 6.0
+  },
+  "sim": [
+   0.954463629424572,
+   0.9473615415394306,
+   0.960890671275556
+  ],
+  "variant": "opus 6 kbps, 3 frames/packet",
+  "wer": [
+   0.11868686868686869,
+   0.08857426053701327,
+   0.15250568181818178
+  ],
+  "wer_uncapped": [
+   0.11868686868686869,
+   0.08857426053701327,
+   0.15250568181818178
+  ],
+  "wire_kbps": 11.333333333333334
+ }
+}

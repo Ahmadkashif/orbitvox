@@ -1,0 +1,13 @@
+$ ./vl -m p14_codecs sweep --kind outage --codec opus
+
+== Break point: WER against ms outage, 20 clips, mean [95% interval] ==
+usable means WER at or below                   15.00 % (our choice, set before scoring)
+ms outage  lost %  opus 6 kbps WER %  uncapped  speaker similarity  MOS
+---------  ------  -----------------  --------  ------------------  -----------------
+        0    0.00  9.9 [5.3, 14.8]        9.95  0.96 [0.95, 0.97]   1.94 [1.72, 2.18]
+      100    1.69  11.0 [6.4, 15.5]      10.97  0.96 [0.94, 0.97]   1.88 [1.67, 2.10]
+      300    5.07  15.6 [11.0, 20.3]     15.56  0.95 [0.94, 0.96]   1.85 [1.66, 2.07]
+      600   10.14  21.2 [16.6, 26.3]     21.17  0.95 [0.94, 0.96]   1.85 [1.66, 2.07]
+     1000   16.91  26.3 [22.2, 30.4]     26.28  0.95 [0.94, 0.96]   1.84 [1.64, 2.06]
+opus 6 kbps: average passes the limit at       275.6 ms outage
+opus 6 kbps: interval first touches the limit at 26.1 ms outage

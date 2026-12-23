@@ -1,0 +1,11 @@
+$ ./vl -m p14_codecs break --inject shuffle-codebooks --no-play
+
+== Fault: shuffle-codebooks ==
+look for                                       codes decoded with the wrong codebooks: speech turns to noise
+what changed                                   same length, same codes, wrong places
+healthy transcript: on the mast already i see the light play of a laminate saint airwell is fire the outstretc
+broken transcript: i am not sure if i am going to say it is okay i am not sure if i am going to say it is oka
+version  seconds  WER %   speaker similarity  predicted MOS
+-------  -------  ------  ------------------  -------------
+healthy     9.99    6.25                0.98           3.79
+broken      9.99  193.75                0.79           1.22

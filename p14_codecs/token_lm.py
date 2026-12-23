@@ -5,7 +5,7 @@ GPT class that learned support text learns to continue it. Then 3 seconds of
 a real voice go in, new tokens come out, and Mimi turns them into sound.
 
 Why it exists in a voice agent: this is the core of a speech language model,
-at a tiny scale. It has 5.4 hours of data, so expect babble with a voice, not words.
+at a tiny scale. It has 5.4 hours of data, so expect babble, not words.
 
 Tour stops: S12, S14.
 """

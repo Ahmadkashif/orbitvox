@@ -1,0 +1,10 @@
+$ ./vl -m p14_codecs rvq-listen --stages 4 8
+
+== Speech rebuilt through each quantizer, mean [95% interval] ==
+stages  quantizer  WER %              uncapped  speaker similarity  predicted MOS
+------  ---------  -----------------  --------  ------------------  -----------------
+     4  ours       15.7 [11.8, 19.7]     15.66  0.90 [0.89, 0.92]   2.58 [2.46, 2.70]
+     4  Mimi's     11.5 [8.3, 15.0]      11.49  0.95 [0.94, 0.95]   3.06 [2.94, 3.18]
+     8  ours       8.5 [6.0, 11.0]        8.46  0.94 [0.93, 0.94]   2.98 [2.85, 3.11]
+     8  Mimi's     7.3 [4.9, 9.9]         7.32  0.98 [0.97, 0.98]   3.66 [3.55, 3.75]
+MOS gap at 8 stages: 0.68 (intervals separate)

@@ -23,6 +23,7 @@ from p14_codecs.transport import Setup, send
 
 DEMO_DIR = CACHE_DIR / "demo"
 TOTAL_STEPS = 7
+STRIP_MARKS = 130
 OPUS, MIMI = link_bench.CUSTOMER_PAIR
 
 
@@ -49,15 +50,22 @@ class Stepper:
             input("\n  press Enter for the next step ")
 
 
+def packet_strip(arrived, width: int = STRIP_MARKS) -> tuple[str, int]:
+    """The whole clip in at most `width` marks, and how many packets each mark covers."""
+    group = max(1, -(-len(arrived) // width))
+    parts = [arrived[i:i + group] for i in range(0, len(arrived), group)]
+    return "".join("#" if all(part) else "." for part in parts), group
+
+
 def hear_both(step: Stepper, clip, link, name: str) -> None:
     """Send the sentence through each codec and say what Whisper made of it."""
     for setup in (OPUS, MIMI):
         got = send(clip.samples(), setup, link, clip_seed(clip.clip_id, 0))
         heard = transcribe(got.samples)
         errors = word_errors(clip.text, heard)
-        strip = "".join("#" if ok else "." for ok in got.arrived)
+        strip, group = packet_strip(got.arrived)
         print(f"\n  {setup.label}: {setup.codec_bps / 1000:.1f} kbps of speech, {setup.on_wire_bps / 1000:.1f} on the wire")
-        print(f"  packets of {setup.packet_ms:g} ms ('.' lost): {strip[:200]}")
+        print(f"  one mark is {group * setup.packet_ms:g} ms ('.' means a packet was lost): {strip}")
         print(f"  heard: {normalize(heard)}")
         print(f"  {errors['errors']} wrong of {errors['words']} words, one-way delay about {got.mouth_to_ear_ms:.0f} ms")
         step.listen(f"{setup.label}, {name}", f"{name}-{setup.codec}", got.samples)

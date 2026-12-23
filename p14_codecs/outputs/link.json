@@ -146,6 +146,55 @@
   ],
   "wire_kbps": 5.1
  },
+ "50 ms round trip, 0% random loss, 10 ms jitter, 300 ms outage once per clip | mimi x8, conceal silence": {
+  "capped_clips": 1,
+  "clips": 40,
+  "codec_kbps": 1.1,
+  "insertions": 0.24368686868686867,
+  "link": {
+   "jitter_ms": 10,
+   "loss_model": "random",
+   "loss_pct": 0.0,
+   "name": "leo",
+   "outage_ms": 300,
+   "outage_period_s": 0.0,
+   "playout_ms": 100.0,
+   "rtt_ms": 50
+  },
+  "lost": 0.04701349507331881,
+  "mos": [
+   3.479385185241699,
+   3.3855049765110015,
+   3.567057623118162
+  ],
+  "mouth_to_ear_ms": 205.0,
+  "setup": {
+   "codebooks": null,
+   "codec": "mimi",
+   "conceal": "silence",
+   "fec": false,
+   "frames_per_packet": 1,
+   "header_bytes": 40,
+   "kbps": 6.0
+  },
+  "sim": [
+   0.9742196172475814,
+   0.9703246237710118,
+   0.9778555755317212
+  ],
+  "variant": "mimi x8, conceal silence",
+  "wer": [
+   0.18686868686868688,
+   0.13569013253785,
+   0.2532146261083182
+  ],
+  "wer_uncapped": [
+   0.39015151515151514,
+   0.13569013253785,
+   0.8831510771535268
+  ],
+  "wire_kbps": 5.1
+ },
  "50 ms round trip, 0% random loss, 10 ms jitter, 300 ms outage once per clip | opus 6 kbps": {
   "capped_clips": 0,
   "clips": 40,
@@ -586,5 +635,54 @@
    0.12125004074315515
   ],
   "wire_kbps": 22.0
+ },
+ "600 ms round trip, 5% random loss, 5 ms jitter | opus 6 kbps, 3 frames/packet": {
+  "capped_clips": 0,
+  "clips": 40,
+  "codec_kbps": 6.0,
+  "insertions": 0.017676767676767676,
+  "link": {
+   "jitter_ms": 5,
+   "loss_model": "random",
+   "loss_pct": 5.0,
+   "name": "geo",
+   "outage_ms": 0.0,
+   "outage_period_s": 0.0,
+   "playout_ms": 100.0,
+   "rtt_ms": 600
+  },
+  "lost": 0.05331944275821683,
+  "mos": [
+   1.7659251034259795,
+   1.6352989076822997,
+   1.8935834877192972
+  ],
+  "mouth_to_ear_ms": 460.0,
+  "setup": {
+   "codebooks": null,
+   "codec": "opus",
+   "conceal": "repeat",
+   "fec": false,
+   "frames_per_packet": 3,
+   "header_bytes": 40,
+   "kbps": 6.0
+  },
+  "sim": [
+   0.954463629424572,
+   0.9473615415394306,
+   0.960890671275556
+  ],
+  "variant": "opus 6 kbps, 3 frames/packet",
+  "wer": [
+   0.11868686868686869,
+   0.08857426053701327,
+   0.15250568181818178
+  ],
+  "wer_uncapped": [
+   0.11868686868686869,
+   0.08857426053701327,
+   0.15250568181818178
+  ],
+  "wire_kbps": 11.333333333333334
  }
 }

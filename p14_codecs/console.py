@@ -42,7 +42,7 @@ def is_number(text: str) -> bool:
 
 def short_path(path: str | Path) -> str:
     try:
-        return str(Path(path).resolve().relative_to(Path.cwd()))
+        return str(Path(path).absolute().relative_to(Path.cwd()))
     except ValueError:
         return str(path)
 

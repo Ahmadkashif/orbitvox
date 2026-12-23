@@ -74,13 +74,13 @@ def plot_sweep() -> None:
     results = load_results("sweep.json")
     fig, axes = new_figure(2, 10.0)
     for axis, kind in zip(axes, ("loss", "outage")):
-        for label, color in (("opus 6 kbps", BLUE), ("mimi x8", ORANGE)):
+        for label, color, shift, side in (("opus 6 kbps", BLUE, (6, -14), "left"), ("mimi x8", ORANGE, (-6, 6), "right")):
             r = results[f"{kind} | {label}"]
             line_with_bars(axis, r["x"], [p["wer"] for p in r["points"]], "wer", color, label)
             if r["cross"] is not None:
                 axis.plot(r["cross"], 100 * r["limit"], "D", color=color, markersize=7, markeredgecolor="white")
                 axis.annotate(f"{r['cross']:.0f} {r['unit'].split()[0]}", (r["cross"], 100 * r["limit"]),
-                              xytext=(4, -12), textcoords="offset points", color=color)
+                              xytext=shift, ha=side, textcoords="offset points", color=color)
         axis.axhline(100 * r["limit"], color=GREY, linestyle="--", linewidth=1, label="usable limit (our choice)")
         axis.set(xlabel={"loss": "random packet loss, %", "outage": "one outage per clip, ms"}[kind], ylabel="WER, %")
         axis.legend(frameon=False, loc="upper left")

@@ -1,0 +1,11 @@
+$ ./vl -m p14_codecs break --inject flat-offset --no-play
+
+== Fault: flat-offset ==
+look for                                       the flattened row read one token late: every code lands in the next codebook
+what changed                                   same length, same codes, wrong places
+healthy transcript: on the mast already i see the light play of a laminate saint airwell is fire the outstretc
+broken transcript: that is what i am talking about that is what i am talking about that is what i am talking 
+version  seconds  WER %   speaker similarity  predicted MOS
+-------  -------  ------  ------------------  -------------
+healthy     9.99    6.25                0.98           3.79
+broken      9.99  106.25                0.81           1.22

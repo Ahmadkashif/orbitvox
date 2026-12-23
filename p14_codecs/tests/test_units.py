@@ -216,3 +216,14 @@ def test_score_cache_key_tracks_what_changes_the_audio():
     assert job_key(base, geo, 0) != job_key(base, geo.with_changes(loss_pct=5), 0)
     assert job_key(base, geo, 0) != job_key(base, geo, 1)
     assert clip_seed("a", 0) != clip_seed("b", 0)
+
+
+def test_packet_strip_shows_a_loss_late_in_the_clip():
+    """The demo once printed only the first 200 packets and hid the LEO outage."""
+    from p14_codecs.demo import packet_strip
+
+    arrived = [True] * 500
+    arrived[430:445] = [False] * 15
+    strip, group = packet_strip(arrived)
+    assert group == 4 and len(strip) == 125
+    assert strip.index(".") == 107 and strip.count(".") == 5

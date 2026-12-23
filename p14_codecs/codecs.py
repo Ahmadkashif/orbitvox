@@ -100,7 +100,7 @@ def decode(name: str, codes: list[np.ndarray], length: int) -> np.ndarray:
         # SNAC adds random noise inside its decoder, so fix the seed for repeatable audio.
         torch.manual_seed(0)
         return _speech(model.decode([torch.from_numpy(c)[None] for c in codes]), length)
-    stacked = torch.from_numpy(np.stack(codes))[None]
+    stacked = torch.from_numpy(np.stack(codes).astype(np.int64))[None]      # the corpus stores 16-bit codes
     if name == "encodec":
         return _speech(model.decode(stacked[None], [None]).audio_values, length)
     if name == "dac":

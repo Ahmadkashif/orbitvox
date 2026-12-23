@@ -54,6 +54,17 @@ def test_fewer_codebooks_is_a_prefix_of_more(clip):
     assert np.array_equal(np.stack(few), np.stack(many[:4]))
 
 
+def test_stored_16_bit_codes_decode_like_the_originals(clip):
+    """The training corpus saves codes as int16. Sampling from the token LM crashed on them once."""
+    need("mimi")
+    from p14_codecs import codecs
+
+    x = clip.samples()[:32_000]
+    codes = codecs.encode("mimi", x, 4)
+    small = [c.astype(np.int16) for c in codes]
+    assert np.array_equal(codecs.decode("mimi", codes, len(x)), codecs.decode("mimi", small, len(x)))
+
+
 def test_skipping_the_quantizer_lands_in_the_decoder_space(clip):
     need("mimi")
     import torch

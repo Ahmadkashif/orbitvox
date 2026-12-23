@@ -1,0 +1,14 @@
+$ ./vl -m p14_codecs break --inject dead-codes --no-play
+
+== Fault: dead-codes ==
+look for                                       no k-means start and no resets: few codes are used and the error stays high
+version  stage  error left  codes in use
+-------  -----  ----------  ------------
+healthy      1      0.1672  128 of 128
+healthy      2      0.0141  128 of 128
+healthy      3      0.0031  128 of 128
+healthy      4      0.0016  128 of 128
+broken       1      0.6022  17 of 128
+broken       2      0.1382  20 of 128
+broken       3      0.0313  28 of 128
+broken       4      0.0083  38 of 128
